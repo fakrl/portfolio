@@ -19,23 +19,21 @@
 </head>
 <body>
 
-<!-- Layar login -->
 <main id="login" class="login" hidden>
   <div class="login-card glass">
     <span class="msym logo">work_history</span>
     <h1>Job Tracker</h1>
-    <p>Catat semua lamaran di satu tempat. Data disimpan di Google Drive kamu sendiri, bukan di server orang lain.</p>
+    <p>Catat dan kejar semua lamaran di satu tempat. Data disimpan di Google Drive kamu sendiri, bukan di server orang lain.</p>
     <button id="btn-login" class="btn primary"><span class="msym">login</span>Masuk dengan Google</button>
     <p class="fine" id="login-note"></p>
   </div>
 </main>
 
-<!-- Aplikasi -->
 <div id="app" hidden>
   <header class="top">
-    <div>
+    <div class="top-title">
       <h1 class="title">Job Tracker</h1>
-      <p class="sub" id="who"></p>
+      <button id="sync" class="sync" aria-live="polite"><span class="msym">cloud_done</span><span id="sync-text">Tersinkron</span></button>
     </div>
     <div class="top-actions">
       <button id="btn-install" class="icon-btn" hidden aria-label="Pasang aplikasi" title="Pasang aplikasi"><span class="msym">install_mobile</span></button>
@@ -47,15 +45,19 @@
   <div id="banner" class="banner" hidden></div>
 
   <section id="view-jobs">
-    <div id="funnel" class="funnel" aria-label="Ringkasan status"></div>
-    <div id="due-wrap" hidden>
-      <h2 class="h2"><span class="msym">notifications_active</span>Perlu aksi</h2>
-      <div id="due" class="list"></div>
+    <div id="funnel" class="funnel" role="group" aria-label="Funnel status"></div>
+    <p id="rate" class="rate"></p>
+
+    <div id="focus" class="focus"></div>
+
+    <div class="toolbar">
+      <input id="q" class="input search" type="search" placeholder="Cari perusahaan, posisi, catatan" autocomplete="off">
+      <button id="btn-filter" class="icon-btn lg" aria-label="Filter"><span class="msym">tune</span><span id="filter-badge" class="dot" hidden></span></button>
     </div>
-    <div id="filters" class="chips" role="tablist" aria-label="Filter status"></div>
-    <input id="q" class="input search" type="search" placeholder="Cari perusahaan atau posisi" autocomplete="off">
+    <div id="active-filters" class="chips"></div>
+    <p id="count" class="count"></p>
     <div id="jobs" class="list"></div>
-    <p id="empty" class="empty" hidden>Belum ada lamaran. Tekan tombol + untuk mulai.</p>
+    <p id="empty" class="empty" hidden>Tidak ada lamaran yang cocok dengan filter ini.</p>
   </section>
 
   <section id="view-cv" hidden>
@@ -76,7 +78,45 @@
   <button id="fab" class="fab" aria-label="Tambah lamaran"><span class="msym">add</span></button>
 </div>
 
-<!-- Form tambah/ubah -->
+<!-- Konfirmasi setelah kirim -->
+<div id="confirm" class="confirm glass" hidden role="alertdialog" aria-live="assertive">
+  <p id="confirm-text"></p>
+  <div class="confirm-actions">
+    <button class="btn sm" id="confirm-no">Belum</button>
+    <button class="btn sm primary" id="confirm-yes"><span class="msym">check</span>Sudah terkirim</button>
+  </div>
+</div>
+
+<!-- Detail -->
+<dialog id="detail" class="sheet glass"></dialog>
+
+<!-- Filter -->
+<dialog id="dlg-filter" class="sheet glass">
+  <form id="filter-form" method="dialog">
+    <div class="sheet-head"><h2>Filter &amp; urutan</h2>
+      <button type="button" class="icon-btn" id="filter-close" aria-label="Tutup"><span class="msym">close</span></button></div>
+    <label>Portal<div id="f-portals" class="chips wrap"></div></label>
+    <div class="grid2">
+      <label>Tipe kerja<select class="input" id="f-type"></select></label>
+      <label>Kecocokan minimal<select class="input" id="f-fit">
+        <option value="0">Semua</option><option value="3">3 ke atas</option><option value="4">4 ke atas</option><option value="5">5</option></select></label>
+    </div>
+    <div class="grid2">
+      <label>Lokasi mengandung<input class="input" id="f-loc" placeholder="mis. Jakarta"></label>
+      <label>Kontak<select class="input" id="f-contact">
+        <option value="any">Semua</option><option value="email">Punya email</option><option value="wa">Punya WhatsApp</option><option value="none">Tanpa kontak</option></select></label>
+    </div>
+    <label>Urutkan<select class="input" id="f-sort">
+      <option value="prio">Prioritas</option><option value="recent">Update terbaru</option>
+      <option value="fit">Kecocokan tertinggi</option><option value="name">Nama perusahaan</option></select></label>
+    <div class="sheet-foot">
+      <button type="button" class="btn" id="filter-reset">Reset</button>
+      <button class="btn primary" type="submit"><span class="msym">check</span>Terapkan</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Tambah / ubah -->
 <dialog id="dlg" class="sheet glass">
   <form id="job-form" method="dialog">
     <div class="sheet-head">
@@ -92,11 +132,20 @@
     <label>Link lowongan<input class="input" name="link" type="url" placeholder="https://"></label>
     <label>Kontak HR (email atau nomor WA)<input class="input" name="contact" placeholder="hr@perusahaan.com atau 0812..."></label>
     <div class="grid2">
-      <label>Tanggal daftar<input class="input" name="applied" type="date"></label>
-      <label>CV dipakai<select class="input" name="cv" id="f-cv"></select></label>
+      <label>Lokasi<input class="input" name="loc"></label>
+      <label>Tipe kerja<input class="input" name="type" placeholder="Onsite, Hybrid, Remote"></label>
     </div>
-    <label>Catatan<textarea class="input" name="notes" rows="3"></textarea></label>
-    <div class="actions" id="dlg-actions"></div>
+    <div class="grid2">
+      <label>Gaji<input class="input" name="salary"></label>
+      <label>Kecocokan (1-5)<input class="input" name="fit" type="number" min="1" max="5"></label>
+    </div>
+    <div class="grid2">
+      <label>Tanggal daftar<input class="input" name="applied" type="date"></label>
+      <label>Follow-up berikutnya<input class="input" name="follow" type="date"></label>
+    </div>
+    <label>CV dipakai<select class="input" name="cv" id="f-cv"></select></label>
+    <label>Yang perlu disiapkan<textarea class="input" name="prep" rows="2"></textarea></label>
+    <label>Catatan<textarea class="input" name="notes" rows="4"></textarea></label>
     <div class="sheet-foot">
       <button type="button" class="btn danger" id="btn-del" hidden><span class="msym">delete</span>Hapus</button>
       <button class="btn primary" type="submit"><span class="msym">check</span>Simpan</button>
