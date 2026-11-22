@@ -822,20 +822,37 @@ $('#btn-theme').onclick = () => setTheme(document.body.classList.contains('dark'
 let deferredPrompt = null;
 const installBtn = $('#btn-install');
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-if (!standalone) {
-  if ('install' in navigator) installBtn.hidden = false;
-  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; installBtn.hidden = false; });
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const canInstall = () => !standalone && ('install' in navigator || !!deferredPrompt);
+const nagUntil = () => lsGet('jt.nag', 0);
+
+function refreshInstallUI() {
+  installBtn.hidden = !canInstall();
+  const bar = $('#install-bar');
+  if (standalone || $('#app').hidden || Date.now() < nagUntil()) { bar.hidden = true; return; }
+  const can = canInstall();
+  $('#install-text').textContent = can ? 'Buka lebih cepat dari layar utama, tanpa lewat browser.'
+    : isIOS ? 'Ketuk tombol Bagikan di Safari, lalu pilih "Tambahkan ke Layar Utama".'
+    : 'Buka lewat Chrome, ketuk menu ⋮, lalu pilih "Install app".';
+  $('#install-go').hidden = !can;
+  bar.hidden = false;
 }
-window.addEventListener('appinstalled', () => { installBtn.hidden = true; deferredPrompt = null; toast('Aplikasi terpasang'); });
-installBtn.addEventListener('click', async () => {
+async function doInstall() {
   if (installBtn.getAttribute('aria-disabled') === 'true') return;
-  installBtn.setAttribute('aria-disabled', 'true');
+  installBtn.setAttribute('aria-disabled', 'true'); $('#install-go').setAttribute('aria-disabled', 'true');
   try {
     if ('install' in navigator) await navigator.install();
     else if (deferredPrompt) { const p = deferredPrompt; deferredPrompt = null; await p.prompt(); await p.userChoice; }
   } catch (err) { if (err.name !== 'AbortError') console.error(err); }
-  finally { installBtn.removeAttribute('aria-disabled'); }
-});
+  finally { installBtn.removeAttribute('aria-disabled'); $('#install-go').removeAttribute('aria-disabled'); refreshInstallUI(); }
+}
+if (!standalone) {
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; refreshInstallUI(); });
+}
+window.addEventListener('appinstalled', () => { deferredPrompt = null; $('#install-bar').hidden = true; installBtn.hidden = true; toast('Aplikasi terpasang. Cari "JobTracker" di layar utama atau daftar aplikasi'); });
+installBtn.addEventListener('click', doInstall);
+$('#install-go').addEventListener('click', doInstall);
+$('#install-x').addEventListener('click', () => { lsSet('jt.nag', Date.now() + 7 * 864e5); $('#install-bar').hidden = true; });
 
 /* ---------- Sesi, cache, sinkronisasi ---------- */
 let syncedAt = lsGet('jt.cache', null)?.at || 0;
@@ -875,7 +892,7 @@ function showBanner(info) {
   else b.hidden = true;
 }
 
-function enterApp() { $('#login').hidden = true; $('#app').hidden = false; applyRoute(); takeShare(); }
+function enterApp() { $('#login').hidden = true; $('#app').hidden = false; applyRoute(); takeShare(); setTimeout(refreshInstallUI, 1500); }
 async function firstLogin() {
   try {
     const info = await store.init(true);

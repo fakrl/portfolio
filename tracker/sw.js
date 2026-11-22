@@ -1,5 +1,5 @@
 // Service worker Job Tracker: cache shell agar app terbuka cepat/offline. Request Google tidak pernah di-cache.
-const CACHE = 'jt-shell-v4';
+const CACHE = 'jt-shell-v5';
 const SHELL = ['./', 'index.html', 'tracker.css', 'tracker.js', 'config.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png'];
 
