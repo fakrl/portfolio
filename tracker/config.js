@@ -11,4 +11,5 @@ export const CONFIG = {
   SHEET_NAME: 'Job Tracker',
   FOLDER_NAME: 'Job Tracker',
   MAX_CV_MB: 8,
+  IMPORT_URL: '/.netlify/functions/import-link',   // fungsi Netlify untuk fitur "Tempel link"
 };

@@ -134,6 +134,7 @@ const googleStore = (() => {
   return {
     name: 'google',
     hasToken: () => !!token && Date.now() < tokenExp - 60000,
+    getAccessToken: () => getToken(false),
     async init(first) {
       await getToken(first);
       profile = await api('https://www.googleapis.com/oauth2/v3/userinfo');
@@ -689,7 +690,85 @@ $('#btn-del').onclick = async () => {
   if (!editing || !confirm(`Hapus lamaran ${editing.role} di ${editing.company}?`)) return;
   try { await store.remove(editing.id, editing._row); dlg.close(); await reload(); toast('Dihapus'); } catch { toast('Gagal menghapus'); }
 };
-$('#fab').onclick = () => openForm(null);
+
+/* ---------- Tambah dari link (fungsi Netlify: JSON-LD dulu, Gemini sebagai cadangan) ---------- */
+const adlg = $('#dlg-add');
+const firstUrl = (t) => ((t || '').match(/https?:\/\/[^\s<>"')]+/i) || [''])[0];
+const norm = (x) => (x || '').toLowerCase().replace(/\s+/g, ' ').trim();
+function addMsg(text, err) { const m = $('#add-msg'); m.hidden = !text; m.textContent = text || ''; m.classList.toggle('err', !!err); }
+function openAdd(pre = {}) {
+  $('#add-form').hidden = false; $('#add-result').hidden = true;
+  $('#add-url').value = pre.url || ''; $('#add-text').value = pre.url ? '' : (pre.text || '');
+  $('#add-more').open = !!$('#add-text').value; addMsg('');
+  if (!adlg.open) adlg.showModal();
+  if (pre.auto && (pre.url || pre.text)) runImport();
+}
+async function runImport() {
+  const url = $('#add-url').value.trim(), text = $('#add-text').value.trim();
+  if (!url && !text) { addMsg('Tempel link atau teks lowongan dulu.', true); return; }
+  if (url && !/^https:\/\//i.test(url)) { addMsg('Link harus diawali https://', true); return; }
+  const dup = url && jobs.find((j) => j.link && j.link.split('?')[0] === url.split('?')[0]);
+  if (dup) { showAddResult(dup, { dup: true }); return; }
+  if (demo) { addMsg('Fitur ini butuh login Google (tidak jalan di mode demo).', true); return; }
+  const btn = $('#add-go'); btn.setAttribute('aria-busy', 'true'); $('#add-go-text').textContent = 'Membaca...'; addMsg('');
+  try {
+    const token = await googleStore.getAccessToken();
+    const r = await fetch(CONFIG.IMPORT_URL, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ url, text }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) {
+      if (['fetch_blocked', 'not_job'].includes(d.error)) $('#add-more').open = true;
+      addMsg(d.message || `Gagal (kode ${r.status}). Coba lagi atau isi manual.`, true); return;
+    }
+    const j = d.job;
+    const same = jobs.find((x) => norm(x.company) === norm(j.company) && norm(x.role) === norm(j.role) && j.company && j.role);
+    if (same) { showAddResult(same, { dup: true }); return; }
+    const note = [`Sumber: ${j.portal || 'link'}${j.link ? ' · ' + j.link : ''}`, `Diambil otomatis ${today()} (${d.source === 'jsonld' ? 'data lowongan' : 'dibaca AI'}), belum diverifikasi manual.`,
+      d.deadline ? `Batas lamar: ${d.deadline}${d.closed ? ' (sudah lewat)' : ''}` : '', j.summary ? `\n${j.summary}` : ''].filter(Boolean).join('\n');
+    const job = { id: crypto.randomUUID(), company: j.company || '(perusahaan belum terbaca)', role: j.role || '(posisi belum terbaca)', portal: j.portal || '', link: j.link || url,
+      contact: j.contact || '', status: 'Wishlist', applied: '', updated: today(), cv: cvs[0]?.name || '', notes: note, loc: j.loc || '', type: j.type || '',
+      salary: j.salary || '', fit: 0, prio: null, method: j.method || '', prep: '', follow: '' };
+    await update(job);
+    showAddResult(job, { closed: d.closed, deadline: d.deadline, left: d.left });
+  } catch (e) {
+    console.error(e); addMsg('Tidak bisa menghubungi server atau izin Google dibatalkan. Ketuk Sinkron lalu coba lagi.', true);
+  } finally { btn.removeAttribute('aria-busy'); $('#add-go-text').textContent = 'Ambil data dan simpan'; }
+}
+function showAddResult(job, o = {}) {
+  const missing = [!job.contact && 'kontak HR', !job.loc && 'lokasi', !job.salary && 'gaji', !job.type && 'tipe kerja'].filter(Boolean);
+  $('#add-form').hidden = true;
+  const res = $('#add-result'); res.hidden = false;
+  res.replaceChildren(...[
+    h('div', { class: 'add-ok' },
+      h('h3', {}, o.dup ? 'Sudah ada di daftar' : 'Masuk ke Wishlist'),
+      h('div', {}, h('b', {}, job.role), h('div', { class: 'meta' }, [job.company, job.portal].filter(Boolean).join(' · '))),
+      h('ul', {}, ...[o.dup ? null : (missing.length ? h('li', { class: 'warn' }, `Belum ketemu: ${missing.join(', ')}. Lengkapi lewat Ubah.`) : h('li', {}, 'Data utama lengkap.')),
+        o.closed ? h('li', { class: 'warn' }, `Lowongan ini kelihatannya sudah ditutup (${o.deadline}).`) : null,
+        !o.dup && !job.contact ? h('li', {}, 'Tanpa kontak HR, lamaran ini muncul di tab "Cari kontak".') : null,
+        o.left != null ? h('li', {}, `Sisa jatah hari ini: ${o.left}`) : null].filter(Boolean))),
+    h('div', { class: 'cta' },
+      h('button', { class: 'btn cta-main', onclick: () => { adlg.close(); openDetail(job.id); } }, icon('visibility'), 'Lihat dan lengkapi'),
+      h('button', { class: 'btn', onclick: () => openAdd() }, icon('add'), 'Tambah lagi'))]);
+}
+$('#add-go').onclick = runImport;
+$('#add-url').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runImport(); } });
+$('#add-close').onclick = () => adlg.close();
+$('#add-manual').onclick = () => { adlg.close(); openForm(null); };
+adlg.addEventListener('click', (e) => { if (e.target === adlg) adlg.close(); });
+$('#fab').onclick = () => openAdd();
+
+/* Share dari aplikasi lain (Android, PWA terpasang): link/teks datang lewat query string */
+(() => {
+  const p = new URLSearchParams(location.search);
+  const text = [p.get('title'), p.get('text')].filter(Boolean).join('\n'), url = p.get('url') || firstUrl(p.get('text'));
+  if (url || text) {
+    try { sessionStorage.setItem('jt.share', JSON.stringify({ url: url || '', text: url ? '' : text })); } catch {}
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
+})();
+function takeShare() {
+  let s = null; try { s = JSON.parse(sessionStorage.getItem('jt.share') || 'null'); sessionStorage.removeItem('jt.share'); } catch {}
+  if (s) setTimeout(() => openAdd({ ...s, auto: !demo && googleStore.hasToken() }), 400);
+}
 
 /* ---------- Dialog filter lanjutan ---------- */
 const fdlg = $('#dlg-filter');
@@ -796,7 +875,7 @@ function showBanner(info) {
   else b.hidden = true;
 }
 
-function enterApp() { $('#login').hidden = true; $('#app').hidden = false; applyRoute(); }
+function enterApp() { $('#login').hidden = true; $('#app').hidden = false; applyRoute(); takeShare(); }
 async function firstLogin() {
   try {
     const info = await store.init(true);

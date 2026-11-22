@@ -234,6 +234,27 @@
   </form>
 </dialog>
 
+<!-- Tambah dari link -->
+<dialog id="dlg-add" class="sheet glass">
+  <div class="sheet-head"><h2>Tambah lamaran</h2>
+    <button type="button" class="icon-btn" id="add-close" aria-label="Tutup"><span class="msym">close</span></button></div>
+  <div id="add-form" class="add">
+    <label class="fld">Tempel link lowongan atau postingan
+      <input id="add-url" class="input" type="url" inputmode="url" placeholder="https://..." autocomplete="off"></label>
+    <p class="hint">Dari portal (Glints, Kalibrr, JobStreet, situs karir) atau Threads. Datanya diisi otomatis, lalu masuk ke Wishlist. Kamu bisa lengkapi setelahnya.</p>
+    <details id="add-more" class="how">
+      <summary>Link gagal dibaca? Tempel teksnya</summary>
+      <textarea id="add-text" class="input" rows="5" placeholder="Salin isi postingan atau lowongan ke sini"></textarea>
+    </details>
+    <p id="add-msg" class="add-msg" role="status" hidden></p>
+    <div class="cta">
+      <button id="add-go" class="btn cta-main"><span class="msym">auto_awesome</span><span id="add-go-text">Ambil data dan simpan</span></button>
+      <button id="add-manual" class="btn">Isi manual</button>
+    </div>
+  </div>
+  <div id="add-result" class="add" hidden></div>
+</dialog>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script type="module" src="tracker.js"></script>
 </body>
