@@ -6,7 +6,7 @@
 //      Authorized JavaScript origins: https://fakrul.dev  dan  http://localhost:8080 (untuk uji lokal)
 //   4. Tempel Client ID-nya di bawah ini. Client ID bukan rahasia, aman ada di kode klien.
 export const CONFIG = {
-  CLIENT_ID: '',
+  CLIENT_ID: '1051426024706-170mnvoau1mb3ebjbmk7cjp68ld8pqc9.apps.googleusercontent.com',
   APP_TAG: 'jobtracker',          // penanda file buatan app (appProperties di Drive)
   SHEET_NAME: 'Job Tracker',
   FOLDER_NAME: 'Job Tracker',
