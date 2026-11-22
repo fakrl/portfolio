@@ -3,5 +3,6 @@ Allow: /
 Disallow: /admin/
 Disallow: /proof/
 Disallow: /yearbook/
+Disallow: /tracker/
 
 Sitemap: https://fakrul.dev/sitemap.xml

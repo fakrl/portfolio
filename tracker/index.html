@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Job Tracker</title>
+<meta name="description" content="Tracker lamaran kerja pribadi. Data tersimpan di Google Drive kamu sendiri.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f8f6" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tracker.css">
+</head>
+<body>
+
+<!-- Layar login -->
+<main id="login" class="login" hidden>
+  <div class="login-card glass">
+    <span class="msym logo">work_history</span>
+    <h1>Job Tracker</h1>
+    <p>Catat semua lamaran di satu tempat. Data disimpan di Google Drive kamu sendiri, bukan di server orang lain.</p>
+    <button id="btn-login" class="btn primary"><span class="msym">login</span>Masuk dengan Google</button>
+    <p class="fine" id="login-note"></p>
+  </div>
+</main>
+
+<!-- Aplikasi -->
+<div id="app" hidden>
+  <header class="top">
+    <div>
+      <h1 class="title">Job Tracker</h1>
+      <p class="sub" id="who"></p>
+    </div>
+    <div class="top-actions">
+      <button id="btn-install" class="icon-btn" hidden aria-label="Pasang aplikasi" title="Pasang aplikasi"><span class="msym">install_mobile</span></button>
+      <button id="btn-theme" class="icon-btn" aria-label="Ganti tema" title="Ganti tema"><span class="msym">contrast</span></button>
+      <button id="btn-logout" class="icon-btn" aria-label="Keluar" title="Keluar"><span class="msym">logout</span></button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section id="view-jobs">
+    <div id="funnel" class="funnel" aria-label="Ringkasan status"></div>
+    <div id="due-wrap" hidden>
+      <h2 class="h2"><span class="msym">notifications_active</span>Perlu aksi</h2>
+      <div id="due" class="list"></div>
+    </div>
+    <div id="filters" class="chips" role="tablist" aria-label="Filter status"></div>
+    <input id="q" class="input search" type="search" placeholder="Cari perusahaan atau posisi" autocomplete="off">
+    <div id="jobs" class="list"></div>
+    <p id="empty" class="empty" hidden>Belum ada lamaran. Tekan tombol + untuk mulai.</p>
+  </section>
+
+  <section id="view-cv" hidden>
+    <h2 class="h2"><span class="msym">description</span>CV kamu</h2>
+    <p class="fine">Simpan beberapa CV sesuai role. Disimpan sebagai PDF di folder "Job Tracker" di Drive kamu.</p>
+    <div id="cvs" class="list"></div>
+    <form id="cv-form" class="card glass form-inline">
+      <input id="cv-role" class="input" placeholder="Label role, mis. Full Stack" required>
+      <input id="cv-file" type="file" accept="application/pdf" required>
+      <button class="btn primary" type="submit"><span class="msym">upload</span>Unggah CV</button>
+    </form>
+  </section>
+
+  <nav class="tabbar" aria-label="Navigasi">
+    <button class="tab active" data-view="jobs"><span class="msym">list_alt</span>Lowongan</button>
+    <button class="tab" data-view="cv"><span class="msym">description</span>CV</button>
+  </nav>
+  <button id="fab" class="fab" aria-label="Tambah lamaran"><span class="msym">add</span></button>
+</div>
+
+<!-- Form tambah/ubah -->
+<dialog id="dlg" class="sheet glass">
+  <form id="job-form" method="dialog">
+    <div class="sheet-head">
+      <h2 id="dlg-title">Lamaran baru</h2>
+      <button type="button" class="icon-btn" id="dlg-close" aria-label="Tutup"><span class="msym">close</span></button>
+    </div>
+    <label>Perusahaan<input class="input" name="company" required></label>
+    <label>Posisi<input class="input" name="role" required></label>
+    <div class="grid2">
+      <label>Portal<input class="input" name="portal" placeholder="LinkedIn, Glints, Kalibrr"></label>
+      <label>Status<select class="input" name="status" id="f-status"></select></label>
+    </div>
+    <label>Link lowongan<input class="input" name="link" type="url" placeholder="https://"></label>
+    <label>Kontak HR (email atau nomor WA)<input class="input" name="contact" placeholder="hr@perusahaan.com atau 0812..."></label>
+    <div class="grid2">
+      <label>Tanggal daftar<input class="input" name="applied" type="date"></label>
+      <label>CV dipakai<select class="input" name="cv" id="f-cv"></select></label>
+    </div>
+    <label>Catatan<textarea class="input" name="notes" rows="3"></textarea></label>
+    <div class="actions" id="dlg-actions"></div>
+    <div class="sheet-foot">
+      <button type="button" class="btn danger" id="btn-del" hidden><span class="msym">delete</span>Hapus</button>
+      <button class="btn primary" type="submit"><span class="msym">check</span>Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="tracker.js"></script>
+</body>
+</html>

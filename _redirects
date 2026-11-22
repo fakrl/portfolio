@@ -25,3 +25,6 @@
 
 # Catch-all SPA fallback (opsional, aktifkan kalau ada 404 lain)
 # /*    /index.html   200
+
+/tracker /tracker/index.html 200
+/tracker/ /tracker/index.html 200
