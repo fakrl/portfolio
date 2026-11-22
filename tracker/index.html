@@ -32,50 +32,129 @@
 <div id="app" hidden>
   <header class="top">
     <div class="top-title">
-      <h1 class="title">Job Tracker</h1>
+      <h1 class="title" id="page-title">Hari Ini</h1>
       <button id="sync" class="sync" aria-live="polite"><span class="msym">cloud_done</span><span id="sync-text">Tersinkron</span></button>
     </div>
     <div class="top-actions">
       <button id="btn-install" class="icon-btn" hidden aria-label="Pasang aplikasi" title="Pasang aplikasi"><span class="msym">install_mobile</span></button>
       <button id="btn-theme" class="icon-btn" aria-label="Ganti tema" title="Ganti tema"><span class="msym">contrast</span></button>
-      <button id="btn-logout" class="icon-btn" aria-label="Keluar" title="Keluar"><span class="msym">logout</span></button>
     </div>
   </header>
 
   <div id="banner" class="banner" hidden></div>
 
-  <section id="view-jobs">
-    <div id="funnel" class="funnel" role="group" aria-label="Funnel status"></div>
-    <p id="rate" class="rate"></p>
+  <!-- 1. HARI INI: antrean aksi -->
+  <section id="view-today" data-view="today">
+    <p id="today-hello" class="hello"></p>
+    <div id="today-tabs" class="seg" role="tablist" aria-label="Jenis aksi"></div>
+    <p id="today-hint" class="hint"></p>
+    <div id="today-list" class="list"></div>
+    <nav id="today-pager" class="pager" aria-label="Halaman"></nav>
+  </section>
 
-    <div id="focus" class="focus"></div>
-
+  <!-- 2. LAMARAN: semua data + filter -->
+  <section id="view-jobs" data-view="jobs" hidden>
     <div class="toolbar">
-      <input id="q" class="input search" type="search" placeholder="Cari perusahaan, posisi, catatan" autocomplete="off">
-      <button id="btn-filter" class="icon-btn lg" aria-label="Filter"><span class="msym">tune</span><span id="filter-badge" class="dot" hidden></span></button>
+      <input id="q" class="input search" type="search" placeholder="Cari perusahaan, posisi, catatan" autocomplete="off" aria-label="Cari">
+      <button id="btn-filter" class="icon-btn lg" aria-label="Filter lanjutan"><span class="msym">tune</span><span id="filter-badge" class="dot" hidden></span></button>
     </div>
+    <div id="status-chips" class="chips" role="tablist" aria-label="Status"></div>
     <div id="active-filters" class="chips"></div>
     <p id="count" class="count"></p>
     <div id="jobs" class="list"></div>
     <p id="empty" class="empty" hidden>Tidak ada lamaran yang cocok dengan filter ini.</p>
+    <nav id="jobs-pager" class="pager" aria-label="Halaman"></nav>
   </section>
 
-  <section id="view-cv" hidden>
-    <h2 class="h2"><span class="msym">description</span>CV kamu</h2>
-    <p class="fine">Simpan beberapa CV sesuai role. Disimpan sebagai PDF di folder "Job Tracker" di Drive kamu.</p>
-    <div id="cvs" class="list"></div>
-    <form id="cv-form" class="card glass form-inline">
-      <input id="cv-role" class="input" placeholder="Label role, mis. Full Stack" required>
-      <input id="cv-file" type="file" accept="application/pdf" required>
-      <button class="btn primary" type="submit"><span class="msym">upload</span>Unggah CV</button>
-    </form>
+  <!-- 3. PIPELINE: funnel + statistik -->
+  <section id="view-pipe" data-view="pipe" hidden>
+    <p class="hint">Tap satu tahap untuk melihat lamaran di tahap itu.</p>
+    <div id="pipe-funnel" class="pipe"></div>
+    <div id="pipe-stats" class="stats"></div>
+    <h2 class="h2"><span class="msym">hub</span>Portal paling berhasil</h2>
+    <div id="pipe-portals" class="plist"></div>
   </section>
 
-  <nav class="tabbar" aria-label="Navigasi">
-    <button class="tab active" data-view="jobs"><span class="msym">list_alt</span>Lowongan</button>
-    <button class="tab" data-view="cv"><span class="msym">description</span>CV</button>
+  <!-- 4. LAINNYA: submenu -->
+  <section id="view-more" data-view="more" hidden>
+    <div id="more-home" class="menu"></div>
+
+    <div id="more-cv" class="sub" hidden>
+      <button class="back" data-back><span class="msym">arrow_back</span>Lainnya</button>
+      <h2 class="h2"><span class="msym">description</span>CV kamu</h2>
+      <p class="hint">Simpan beberapa CV sesuai role. Disimpan sebagai PDF di folder "Job Tracker" di Drive kamu, lalu linknya otomatis masuk ke pesan lamaran.</p>
+      <div id="cvs" class="list"></div>
+      <form id="cv-form" class="card form-inline">
+        <input id="cv-role" class="input" placeholder="Label role, mis. Full Stack" required>
+        <input id="cv-file" type="file" accept="application/pdf" required>
+        <button class="btn primary" type="submit"><span class="msym">upload</span>Unggah CV</button>
+      </form>
+    </div>
+
+    <div id="more-tpl" class="sub" hidden>
+      <button class="back" data-back><span class="msym">arrow_back</span>Lainnya</button>
+      <h2 class="h2"><span class="msym">edit_note</span>Template pesan</h2>
+      <p class="hint">Dipakai untuk Email dan WhatsApp. Variabel: {salam} {nama} {posisi} {perusahaan} {cv} {tgl}. Perubahan tersimpan di perangkat ini.</p>
+      <div id="tpl-tabs" class="chips"></div>
+      <textarea id="tpl-text" class="input msg" rows="9" aria-label="Isi template"></textarea>
+      <div class="actions">
+        <button id="tpl-save" class="btn primary"><span class="msym">check</span>Simpan</button>
+        <button id="tpl-reset" class="btn">Kembalikan bawaan</button>
+      </div>
+    </div>
+
+    <div id="more-tg" class="sub" hidden>
+      <button class="back" data-back><span class="msym">arrow_back</span>Lainnya</button>
+      <h2 class="h2"><span class="msym">send</span>Telegram</h2>
+      <p class="hint">Opsional. App mengirim ringkasan "hari ini ada apa" ke bot Telegram milikmu lewat Apps Script. Token bot tidak pernah ada di app ini.</p>
+      <div class="card form-inline">
+        <label class="fld">URL Web App (Apps Script)<input id="tg-url" class="input" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></label>
+        <label class="fld">Kode rahasia (BRIDGE_SECRET)<input id="tg-secret" class="input" type="password" autocomplete="off"></label>
+        <label class="fld">Username bot (tanpa @, opsional)<input id="tg-bot" class="input" placeholder="namabot" autocomplete="off"></label>
+        <button id="tg-save" class="btn"><span class="msym">save</span>Simpan pengaturan</button>
+      </div>
+      <div class="cta">
+        <button id="tg-send" class="btn cta-main"><span class="msym">send</span>Kirim ringkasan hari ini</button>
+        <button id="tg-ping" class="btn"><span class="msym">wifi_tethering</span>Tes koneksi</button>
+        <a id="tg-open" class="btn" target="_blank" rel="noopener" hidden><span class="msym">open_in_new</span>Buka bot</a>
+      </div>
+      <details class="how">
+        <summary>Cara pasang (5 langkah)</summary>
+        <ol>
+          <li>Buka script.google.com, buat project baru, tempel isi file <b>tracker-bridge.gs</b>.</li>
+          <li>Project Settings, Script properties: isi <b>TG_TOKEN</b>, <b>TG_CHAT_ID</b>, <b>TRACKER_SHEET_ID</b> (ID sheet "Job Tracker" di Drive) dan <b>BRIDGE_SECRET</b> (kata acak panjang).</li>
+          <li>Deploy, New deployment, tipe Web app, Execute as: Me, Who has access: Anyone. Salin URL-nya ke kolom di atas.</li>
+          <li>Jalankan fungsi <b>setupDaily</b> sekali untuk pengingat otomatis jam 08.00.</li>
+          <li>Tekan "Tes koneksi" di sini. Pesan masuk ke Telegram berarti beres.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div id="more-set" class="sub" hidden>
+      <button class="back" data-back><span class="msym">arrow_back</span>Lainnya</button>
+      <h2 class="h2"><span class="msym">settings</span>Pengaturan</h2>
+      <div class="card form-inline">
+        <label class="fld">Lamaran per halaman<select id="set-size" class="input"><option>10</option><option>20</option><option>50</option></select></label>
+        <label class="fld">Ingatkan follow-up setelah<select id="set-fu" class="input"><option value="3">3 hari</option><option value="5">5 hari</option><option value="7">7 hari</option><option value="10">10 hari</option><option value="14">14 hari</option></select></label>
+      </div>
+      <div class="actions">
+        <button id="set-refresh" class="btn"><span class="msym">refresh</span>Muat ulang dari Google</button>
+        <button id="set-clear" class="btn"><span class="msym">mop</span>Bersihkan cache</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating pill (gaya sama dengan floating pill portfolio) -->
+  <nav class="pill" id="pill" aria-label="Menu utama">
+    <button class="pill-item" data-go="today" aria-label="Hari Ini"><span class="msym">bolt</span><span class="pill-label">Hari Ini</span><i class="pill-dot" id="dot-today" hidden></i></button>
+    <span class="pill-div" aria-hidden="true"></span>
+    <button class="pill-item" data-go="jobs" aria-label="Lamaran"><span class="msym">list_alt</span><span class="pill-label">Lamaran</span></button>
+    <span class="pill-div" aria-hidden="true"></span>
+    <button class="pill-item" data-go="pipe" aria-label="Pipeline"><span class="msym">filter_alt</span><span class="pill-label">Pipeline</span></button>
+    <span class="pill-div" aria-hidden="true"></span>
+    <button class="pill-item" data-go="more" aria-label="Lainnya"><span class="msym">apps</span><span class="pill-label">Lainnya</span></button>
+    <button id="fab" class="pill-add" aria-label="Tambah lamaran" title="Tambah lamaran"><span class="msym">add</span></button>
   </nav>
-  <button id="fab" class="fab" aria-label="Tambah lamaran"><span class="msym">add</span></button>
 </div>
 
 <!-- Konfirmasi setelah kirim -->
@@ -90,10 +169,10 @@
 <!-- Detail -->
 <dialog id="detail" class="sheet glass"></dialog>
 
-<!-- Filter -->
+<!-- Filter lanjutan -->
 <dialog id="dlg-filter" class="sheet glass">
   <form id="filter-form" method="dialog">
-    <div class="sheet-head"><h2>Filter &amp; urutan</h2>
+    <div class="sheet-head"><h2>Filter lanjutan</h2>
       <button type="button" class="icon-btn" id="filter-close" aria-label="Tutup"><span class="msym">close</span></button></div>
     <label>Portal<div id="f-portals" class="chips wrap"></div></label>
     <div class="grid2">
@@ -106,6 +185,8 @@
       <label>Kontak<select class="input" id="f-contact">
         <option value="any">Semua</option><option value="email">Punya email</option><option value="wa">Punya WhatsApp</option><option value="none">Tanpa kontak</option></select></label>
     </div>
+    <label>Tampilkan<select class="input" id="f-focus">
+      <option value="">Semua lamaran</option><option value="due">Hanya yang perlu follow-up</option><option value="ready">Hanya yang siap dilamar</option></select></label>
     <label>Urutkan<select class="input" id="f-sort">
       <option value="prio">Prioritas</option><option value="recent">Update terbaru</option>
       <option value="fit">Kecocokan tertinggi</option><option value="name">Nama perusahaan</option></select></label>
