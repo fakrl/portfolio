@@ -1,6 +1,6 @@
 # Support section: donations, leaderboard, thank-you animation
 
-Date: 2026-12-01. Status: waiting for Fakrul's approval. Nothing is built yet.
+Date: 2026-12-01. Status: waiting for Fakrul's approval. Nothing is built yet. Saweria webhook contract confirmed from the official docs (1 Dec).
 
 ## Intent
 Fakrul wants a "Support" section on his portfolio, mainly as a showpiece for recruiters (a real serverless + realtime + payments flow he built), and also as a real way for people to donate to him. When a donation is paid, a funny "thanks for the support" animation (memes/stickers) plays on the portfolio for the donor and for everyone who has the site open at that moment. A leaderboard of top supporters sits in the same section.
@@ -42,6 +42,17 @@ Fakrul wants a "Support" section on his portfolio, mainly as a showpiece for rec
 4. **Animation.** A full-screen, non-blocking overlay: a handful of original sticker-style reaction images fall and bounce around a big "Thanks, {name}!" card for about 4 seconds, then fade. Built with CSS/WAAPI only, small images, `pointer-events: none` except a close button. With reduced motion: a static thank-you toast.
 5. **Demo.** The "Preview animation" button runs the same code path locally with a fake name, never touching Firebase.
 
+## Saweria webhook contract (from Saweria's own docs)
+- `POST` JSON to a URL set in Dashboard > Integrations > Webhook; header `Saweria-Callback-Signature`.
+- Body: `version, created_at, id, amount_raw (int), cut (int), donator_name, donator_email, donator_is_user, message`.
+- Signature = hex HMAC-SHA256 with the account's **streaming key** over the concatenation `version + id + amount_raw + donator_name + donator_email` (order matters, `amount_raw` as a plain decimal string).
+- The dashboard has a "Munculkan Notifikasi" test button; used for the end-to-end check, so no real money is needed to test.
+- Consequences for the design:
+  - `message`, `cut` and `created_at` are **not** covered by the signature. A captured valid request could be replayed with a different message, so: first write per `id` wins (duplicates ignored), the message is only ever displayed after sanitizing, and nothing trusts it for logic.
+  - `donator_email` is personal data: used only for the signature check, never stored or published.
+  - The streaming key is a secret (a Worker secret, never in the repo or the page). Compare signatures in constant time and answer 200 fast so Saweria does not count a failure.
+  - The platform is not designed for "re-querying" a payment, so there is no second confirmation step; verification rests entirely on the signature.
+
 ## Calls made on Fakrul's behalf (he can change any of these)
 - Home page only, not on every page.
 - The animation uses original sticker/reaction artwork made for the site rather than copyrighted meme templates (to avoid takedowns). If he wants real memes, he supplies the image files and accepts that risk.
@@ -49,7 +60,7 @@ Fakrul wants a "Support" section on his portfolio, mainly as a showpiece for rec
 - Webhook-first with Saweria; Trakteer added the same way once its webhook is confirmed.
 
 ## Open items only Fakrul can settle
-1. In the Saweria and Trakteer dashboards: is there a webhook / callback URL setting, and which one gets most donations? If neither has one, this design degrades to a manual or delayed leaderboard and we need to talk again.
+1. ~~Does the platform have a webhook?~~ Saweria does (confirmed in his dashboard and docs). Trakteer is still unchecked; it is optional and can be added later.
 2. His public donation page URLs (for the buttons).
 3. Does he want real meme images (he provides files) or the original sticker set?
 
