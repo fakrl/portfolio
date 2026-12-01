@@ -1,0 +1,10 @@
+name = "fakrul-support"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+FIREBASE_DB_URL = "https://fakrul-feeeb-default-rtdb.asia-southeast1.firebasedatabase.app"
+
+# Secrets (never in this file):
+#   wrangler secret put SAWERIA_STREAMING_KEY
+#   wrangler secret put FIREBASE_SA

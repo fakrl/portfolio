@@ -1,0 +1,85 @@
+/* ==========================================
+   SUPPORT — leaderboard, donate buttons, thank-you overlay
+   ========================================== */
+.sp-wrap { max-width: 880px; margin: 0 auto; display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .sp-wrap { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+.sp-card-box { padding: 1.5rem; }
+.sp-card-box h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.sp-card-box p { margin: 0 0 1rem; line-height: 1.6; opacity: .8; font-size: .95rem; }
+
+.sp-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.sp-btn {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .7rem 1.2rem; border-radius: var(--radius-pill);
+    font: inherit; font-weight: 600; font-size: .92rem; text-decoration: none; cursor: pointer;
+    border: 1px solid var(--border-light); transition: transform .2s ease, background .2s ease;
+}
+.sp-btn:hover { transform: translateY(-2px); }
+.sp-btn--primary { background: #f5a623; color: #1a1200; border-color: transparent; }
+body.dark .sp-btn { border-color: var(--border-dark); color: var(--text-primary-dark); background: var(--glass-dark); }
+body.light .sp-btn { color: var(--text-primary-light); background: var(--glass-light); }
+body.dark .sp-btn--primary, body.light .sp-btn--primary { background: #f5a623; color: #1a1200; }
+
+.sp-total { margin: 0 0 .75rem; font-weight: 700; font-size: .95rem; opacity: .8; }
+
+.sp-board { display: flex; flex-direction: column; gap: .35rem; }
+.sp-row {
+    display: grid; grid-template-columns: 2rem 1fr auto; align-items: center; gap: .6rem;
+    padding: .6rem .75rem; border-radius: var(--radius-sm); font-size: .93rem;
+}
+body.light .sp-row { background: rgba(0,0,0,.035); }
+body.dark .sp-row { background: rgba(255,255,255,.05); }
+.sp-row--top { font-weight: 600; }
+.sp-rank { text-align: center; opacity: .75; }
+.sp-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-amt { font-variant-numeric: tabular-nums; opacity: .85; }
+.sp-empty { margin: 0; opacity: .7; font-size: .92rem; }
+
+.sp-hint { font-size: .8rem; opacity: .6; margin: .9rem 0 0; }
+
+.sp-teaser { text-align: center; max-width: 640px; margin: 0 auto; }
+.sp-teaser p { opacity: .8; line-height: 1.7; margin: 0 0 1.25rem; }
+.sp-teaser .sp-actions { justify-content: center; }
+
+/* ── Overlay ── */
+.sp-overlay {
+    position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden;
+    opacity: 0; transition: opacity .3s ease;
+}
+.sp-overlay.is-on { opacity: 1; }
+.sp-card {
+    position: absolute; top: 18%; left: 50%; transform: translateX(-50%);
+    width: min(88vw, 380px); padding: 1.4rem 1.5rem; border-radius: var(--radius-lg);
+    text-align: center; pointer-events: auto; display: flex; flex-direction: column; gap: .35rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    animation: sp-pop .5s cubic-bezier(.2,1.4,.4,1) both;
+}
+body.light .sp-card { background: #fff; color: #0a0a0a; }
+body.dark .sp-card { background: #1b1b1b; color: #f0f0f0; border: 1px solid var(--border-dark); }
+.sp-card__title { font-size: 1.35rem; overflow-wrap: anywhere; }
+.sp-card__sub { opacity: .75; font-size: .92rem; }
+.sp-card__msg { font-style: italic; opacity: .9; font-size: .95rem; overflow-wrap: anywhere; margin-top: .3rem; }
+.sp-card__close {
+    position: absolute; top: .4rem; right: .5rem; width: 2rem; height: 2rem; border-radius: 50%;
+    border: 0; background: transparent; color: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; opacity: .6;
+}
+.sp-card__close:hover { opacity: 1; }
+@keyframes sp-pop { from { transform: translateX(-50%) scale(.6); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+
+.sp-sticker {
+    position: absolute; top: 0; width: 84px; padding: .5rem .3rem .4rem; border-radius: 18px;
+    display: flex; flex-direction: column; align-items: center; gap: .1rem; will-change: transform;
+    box-shadow: 0 8px 24px rgba(0,0,0,.28); border: 3px solid #fff;
+}
+.sp-sticker span { font-size: 2.2rem; line-height: 1.1; }
+.sp-sticker small { font-weight: 800; font-size: .68rem; text-transform: uppercase; letter-spacing: .02em; color: #111; text-align: center; }
+.sp-sticker:nth-child(3n)   { background: #ffd54a; }
+.sp-sticker:nth-child(3n+1) { background: #ff8fab; }
+.sp-sticker:nth-child(3n+2) { background: #8fd3ff; }
+
+@media (prefers-reduced-motion: reduce) {
+    .sp-card { animation: none; }
+    .sp-overlay { transition: none; }
+}
+@media (max-width: 560px) { .sp-card { top: 14%; } }

@@ -947,6 +947,31 @@ const I18N = {
         en: "Built as a component library first, screens second. Every button, card, and input state was a reusable component before a single full screen was assembled, which is what made the prototype's interactions consistent instead of each screen behaving slightly differently.",
         id: 'Dibangun component library dulu, baru screen. Tiap button, card, dan input state jadi komponen reusable sebelum satu full screen pun dirakit, dan itu yang bikin interaksi prototype-nya konsisten, bukan tiap screen kelakuannya beda-beda dikit.'
     },
+
+    // ── Support ──
+    'support.title': { en: 'Support', id: 'Dukungan' },
+    'support.intro': {
+        en: 'If my work helped you, you can buy me a coffee. When a donation lands, a thank-you animation plays live for everyone on this site.',
+        id: 'Kalau karya gue kepake, boleh traktir kopi. Begitu donasi masuk, animasi terima kasih langsung muncul live buat semua yang lagi buka site ini.'
+    },
+    'support.donateTitle': { en: 'Send a tip', id: 'Kirim donasi' },
+    'support.donateDesc': {
+        en: 'Payments go through Saweria (QRIS, e-wallets, bank). Nothing is processed on this site.',
+        id: 'Pembayaran lewat Saweria (QRIS, e-wallet, bank). Nggak ada pembayaran yang diproses di site ini.'
+    },
+    'support.donateBtn': { en: 'Support on Saweria', id: 'Dukung via Saweria' },
+    'support.demoBtn': { en: 'Preview animation', id: 'Lihat animasi' },
+    'support.hint': {
+        en: 'Name and message are shown publicly. Leave the name blank on Saweria to stay anonymous.',
+        id: 'Nama dan pesan tampil publik. Kosongin nama di Saweria kalau mau anonim.'
+    },
+    'support.boardTitle': { en: 'Top supporters', id: 'Supporter teratas' },
+    'support.teaserTitle': { en: 'Support', id: 'Dukungan' },
+    'support.teaserDesc': {
+        en: 'Like what you see? Drop a tip and watch the site say thanks, live. Built with a Saweria webhook, a Cloudflare Worker and Firebase.',
+        id: 'Suka yang lo liat? Kasih donasi dan lihat site ini bilang makasih, live. Dibangun pakai webhook Saweria, Cloudflare Worker, dan Firebase.'
+    },
+    'support.teaserBtn': { en: 'Open support page', id: 'Buka halaman dukungan' },
 };
 
 function getLang() {
