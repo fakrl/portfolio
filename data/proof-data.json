@@ -45,7 +45,7 @@
       "badgeTone": "purple",
       "date": "Dec 2025",
       "issuer": "Evermos × Rakamin Academy",
-      "desc": "Built a production-grade marketplace REST API in Golang: 7 modules, clean architecture, JWT auth, multi-image upload, atomic transactions. Final score: 90.91 / 100 (Excellent).",
+      "desc": "Delivered a marketplace REST API in Go (project-based internship, AI-assisted, still learning Go): 7 modules, clean architecture, JWT auth, multi-image upload, atomic transactions. Final score: 90.91 / 100 (Excellent).",
       "kind": "Internship Certificate",
       "tags": [
         "Golang",
@@ -366,7 +366,7 @@
           "In-app notifications as the primary channel, plus a self-hosted WhatsApp gateway running as a queued job so a failed message never blocks the action that triggered it",
           "Invite an Extras to a project in-app (tracked), with a WhatsApp button so the admin can follow up manually",
           "Payment disputes can be resolved: Extras flag a problem, the admin is notified, adds a resolution note and optional new proof, and the payment returns for confirmation",
-          "Checked by 769 automated tests (SQLite, then MySQL) and a 198-finding UX audit across five roles, with the fixes shipped in batches"
+          "Checked by an automated test suite (SQLite, then MySQL) and a UX audit across five roles, with the fixes shipped in batches"
         ],
         "screens": [],
         "techNote": "Mass assignment is attribute-based (PHP 8 #[Fillable]) rather than the classic $fillable property, paired with Model::preventSilentlyDiscardingAttributes() in non-production, so a forgotten column on a new field throws immediately in dev instead of silently dropping data in production. NIK lookups use a separate HMAC-hashed column (keyed independently from APP_KEY) specifically so duplicate-detection queries never need to decrypt the encrypted NIK column itself."
@@ -573,7 +573,7 @@
       "badgeTone": "purple",
       "date": "Dec 2025",
       "issuer": "Evermos × Rakamin — Backend Internship",
-      "desc": "Full marketplace API: Golang, Gin, MySQL, JWT. 7 modul, clean architecture, pagination, multi-image upload, atomic transactions.",
+      "desc": "Marketplace API: Go, Gin, MySQL, JWT (project-based internship, built with AI assistance while learning Go). 7 modul, clean architecture, pagination, multi-image upload, atomic transactions.",
       "tags": [
         "Golang",
         "Gin",

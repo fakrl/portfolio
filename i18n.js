@@ -21,15 +21,15 @@ const I18N = {
     // ── Hero ──
     'hero.label': { en: 'Full Stack Developer', id: 'Full Stack Developer' },
     'hero.roleTag': { en: 'Full Stack Developer', id: 'Full Stack Developer' },
-    'hero.roleLine': { en: 'Full Stack · Laravel · Vue.js · Golang', id: 'Full Stack · Laravel · Vue.js · Golang' },
+    'hero.roleLine': { en: 'Full Stack · Laravel · Vue.js', id: 'Full Stack · Laravel · Vue.js' },
     'hero.online': { en: 'Online · Open to Work', id: 'Online · Terbuka untuk Kerja' },
     'hero.contactBtn': { en: 'Contact Me', id: 'Hubungi Saya' },
     'hero.downloadCv': { en: 'Download CV', id: 'Unduh CV' },
     'hero.viewCv': { en: 'View CV', id: 'Lihat CV' },
     'hero.getInTouch': { en: 'Get In Touch', id: 'Hubungi Saya' },
     'hero.bio': {
-        en: "Full Stack Developer (<span class=\"bio-chip\"><i class=\"devicon-laravel-plain colored\"></i>Laravel</span>, <span class=\"bio-chip\"><i class=\"devicon-vuejs-plain colored\"></i>Vue.js</span>, <span class=\"bio-chip\"><i class=\"devicon-go-plain colored\"></i>Golang</span>) who turns manual workflows into systems people actually use: production features at PT Indotech Digital, a Laravel system replacing a casting agency's WhatsApp-and-spreadsheet process, and data automation in Google Apps Script. Information Systems student at UNPAM, GPA 3.70. <strong>Available now for full-time roles.</strong>",
-        id: "Full Stack Developer (<span class=\"bio-chip\"><i class=\"devicon-laravel-plain colored\"></i>Laravel</span>, <span class=\"bio-chip\"><i class=\"devicon-vuejs-plain colored\"></i>Vue.js</span>, <span class=\"bio-chip\"><i class=\"devicon-go-plain colored\"></i>Golang</span>) yang mengubah alur kerja manual jadi sistem yang benar-benar dipakai: fitur production di PT Indotech Digital, sistem Laravel yang menggantikan proses WhatsApp-dan-spreadsheet sebuah agensi casting, dan otomasi data dengan Google Apps Script. Mahasiswa Sistem Informasi UNPAM, IPK 3.70. <strong>Tersedia sekarang untuk posisi full-time.</strong>"
+        en: "Full Stack Developer (<span class=\"bio-chip\"><i class=\"devicon-laravel-plain colored\"></i>Laravel</span>, <span class=\"bio-chip\"><i class=\"devicon-vuejs-plain colored\"></i>Vue.js</span>) who turns manual workflows into systems people actually use: production features at PT Indotech Digital, a Laravel system replacing a casting agency's WhatsApp-and-spreadsheet process, and data automation in Google Apps Script. Information Systems student at UNPAM, GPA 3.70. <strong>Available now for full-time roles.</strong>",
+        id: "Full Stack Developer (<span class=\"bio-chip\"><i class=\"devicon-laravel-plain colored\"></i>Laravel</span>, <span class=\"bio-chip\"><i class=\"devicon-vuejs-plain colored\"></i>Vue.js</span>) yang mengubah alur kerja manual jadi sistem yang benar-benar dipakai: fitur production di PT Indotech Digital, sistem Laravel yang menggantikan proses WhatsApp-dan-spreadsheet sebuah agensi casting, dan otomasi data dengan Google Apps Script. Mahasiswa Sistem Informasi UNPAM, IPK 3.70. <strong>Tersedia sekarang untuk posisi full-time.</strong>"
     },
 
     // ── Experience ──
@@ -80,8 +80,8 @@ const I18N = {
     'exp.indotech.role': { en: 'Full Stack Engineer', id: 'Full Stack Engineer' },
     'exp.indotech.meta': { en: 'Jun 2026 – Present · Jakarta (Hybrid)', id: 'Jun 2026 – Sekarang · Jakarta (Hybrid)' },
     'exp.indotech.bullet1': {
-        en: 'Shipping features to a live LMS in Laravel 11, with <strong>20+ pull requests merged to production</strong> through a dev → staging → main review flow.',
-        id: 'Merilis fitur ke LMS yang sudah live dengan Laravel 11, dengan <strong>20+ pull request sudah merge ke production</strong> lewat alur review dev → staging → main.'
+        en: 'Contributing features to a live LMS in Laravel 11, <strong>merged to production</strong> through a dev → staging → main review flow.',
+        id: 'Berkontribusi fitur ke LMS yang sudah live dengan Laravel 11, <strong>sudah merge ke production</strong> lewat alur review dev → staging → main.'
     },
     'exp.indotech.bullet2': {
         en: "Two product lines shipped: Nobel Akademi's Bootcamp module end-to-end, and a feature slice of NobiPlay's live-streaming platform.",
@@ -99,8 +99,8 @@ const I18N = {
     'exp.evermos.role': { en: 'Backend Developer Intern', id: 'Magang Backend Developer' },
     'exp.evermos.meta': { en: 'Dec 2025 · Remote', id: 'Des 2025 · Remote' },
     'exp.evermos.desc': {
-        en: 'Full marketplace REST API in Golang, using Gin, MySQL, and JWT. 7 modules, clean architecture, atomic transactions. Score: Excellent.',
-        id: 'REST API marketplace lengkap dengan Golang, pakai Gin, MySQL, dan JWT. 7 modul, clean architecture, atomic transactions. Skor: Excellent.'
+        en: 'Marketplace REST API (Go, Gin, MySQL, JWT) from a project-based internship, built with AI assistance while learning Go. Score: Excellent.',
+        id: 'REST API marketplace (Go, Gin, MySQL, JWT) dari magang berbasis proyek, dikerjakan dengan bantuan AI sambil belajar Go. Skor: Excellent.'
     },
 
     'exp.core.role': { en: 'Frontend Developer Intern', id: 'Magang Frontend Developer' },
@@ -193,8 +193,8 @@ const I18N = {
     'work.evermos.title': { en: 'Marketplace REST API', id: 'Marketplace REST API' },
     'work.evermos.sub': { en: 'Evermos · Backend', id: 'Evermos · Backend' },
     'work.evermos.desc': {
-        en: 'Full marketplace REST API in Golang with Gin, MySQL, and JWT auth: clean architecture and atomic transactions across 7 modules.',
-        id: 'REST API marketplace lengkap dengan Golang, Gin, MySQL, dan JWT auth: clean architecture dan atomic transactions di 7 modul.'
+        en: 'Marketplace REST API (Go, Gin, MySQL, JWT) from a project-based internship, built with AI assistance while learning Go.',
+        id: 'REST API marketplace (Go, Gin, MySQL, JWT) dari magang berbasis proyek, dikerjakan dengan bantuan AI sambil belajar Go.'
     },
 
     'work.core.title': { en: 'E-Commerce Catalog', id: 'Katalog E-Commerce' },
@@ -305,8 +305,8 @@ const I18N = {
 
     'cert.evermos.title': { en: 'Backend Developer Intern', id: 'Magang Backend Developer' },
     'cert.evermos.desc': {
-        en: 'Built a production-grade marketplace REST API in Golang: 7 modules, clean architecture, JWT auth, multi-image upload, atomic transactions. Final score: <strong>90.91 / 100 (Excellent)</strong>.',
-        id: 'Membangun REST API marketplace kelas production dengan Golang: 7 modul, clean architecture, JWT auth, multi-image upload, atomic transactions. Skor akhir: <strong>90.91 / 100 (Excellent)</strong>.'
+        en: 'Delivered a marketplace REST API in Go (project-based internship, AI-assisted, still learning Go): 7 modules, clean architecture, JWT auth, multi-image upload, atomic transactions. Final score: <strong>90.91 / 100 (Excellent)</strong>.',
+        id: 'Mengerjakan REST API marketplace dengan Go (magang berbasis proyek, dibantu AI, masih belajar Go): 7 modul, clean architecture, JWT auth, multi-image upload, atomic transactions. Skor akhir: <strong>90.91 / 100 (Excellent)</strong>.'
     },
     'cert.evermos.tag': { en: 'Internship Certificate', id: 'Sertifikat Magang' },
 
@@ -406,8 +406,8 @@ const I18N = {
     'proj.evermos.title': { en: 'Marketplace REST API', id: 'Marketplace REST API' },
     'proj.evermos.issuer': { en: 'Evermos × Rakamin — Backend Internship', id: 'Evermos × Rakamin — Magang Backend' },
     'proj.evermos.desc': {
-        en: 'Full marketplace API: Golang, Gin, MySQL, JWT. 7 modul, clean architecture, pagination, multi-image upload, atomic transactions.',
-        id: 'API marketplace lengkap: Golang, Gin, MySQL, JWT. 7 modul, clean architecture, pagination, multi-image upload, atomic transactions.'
+        en: 'Marketplace API: Go, Gin, MySQL, JWT (project-based internship, built with AI assistance while learning Go). 7 modul, clean architecture, pagination, multi-image upload, atomic transactions.',
+        id: 'API marketplace: Go, Gin, MySQL, JWT (magang berbasis proyek, dikerjakan dengan bantuan AI sambil belajar Go). 7 modul, clean architecture, pagination, multi-image upload, atomic transactions.'
     },
 
     'proj.core.date': { en: 'Oct – Nov 2025', id: 'Okt – Nov 2025' },
@@ -660,8 +660,8 @@ const I18N = {
         id: 'Sengketa pembayaran bisa diselesaikan: Extras lapor masalah, admin dinotifikasi, isi catatan penyelesaian dan bukti baru (opsional), lalu pembayaran kembali untuk dikonfirmasi'
     },
     'cs.jbtb.step8': {
-        en: 'Checked by 769 automated tests (SQLite, then MySQL) and a 198-finding UX audit across five roles, with the fixes shipped in batches',
-        id: 'Dicek 769 test otomatis (SQLite, lalu MySQL) dan audit UX 198 temuan dari lima role, dengan perbaikan yang dirilis per batch'
+        en: 'Checked by an automated test suite (SQLite, then MySQL) and a UX audit across five roles, with the fixes shipped in batches',
+        id: 'Dicek dengan test otomatis (SQLite, lalu MySQL) dan audit UX dari lima role, dengan perbaikan yang dirilis per batch'
     },
     'cs.jbtb.techNote': {
         en: 'Mass assignment is attribute-based (PHP 8 #[Fillable]) rather than the classic $fillable property, paired with Model::preventSilentlyDiscardingAttributes() in non-production, so a forgotten column on a new field throws immediately in dev instead of silently dropping data in production. NIK lookups use a separate HMAC-hashed column (keyed independently from APP_KEY) specifically so duplicate-detection queries never need to decrypt the encrypted NIK column itself.',
@@ -761,8 +761,8 @@ const I18N = {
     // Evermos
     'cs.evermos.title': { en: 'Marketplace REST API', id: 'Marketplace REST API' },
     'cs.evermos.summary': {
-        en: 'Full marketplace API: Golang, Gin, MySQL, JWT. 7 modul, clean architecture, pagination, multi-image upload, atomic transactions.',
-        id: 'API marketplace lengkap: Golang, Gin, MySQL, JWT. 7 modul, clean architecture, pagination, upload multi-gambar, atomic transaction.'
+        en: 'Marketplace API: Go, Gin, MySQL, JWT (project-based internship, built with AI assistance while learning Go). 7 modul, clean architecture, pagination, multi-image upload, atomic transactions.',
+        id: 'API marketplace: Go, Gin, MySQL, JWT (magang berbasis proyek, dikerjakan dengan bantuan AI sambil belajar Go). 7 modul, clean architecture, pagination, upload multi-gambar, atomic transaction.'
     },
     'cs.evermos.whyBuilt': {
         en: "I wanted hands-on proof that I could design a backend from scratch, not just consume APIs someone else built. Evermos x Rakamin's brief was open enough to let me make real architectural calls instead of following a fixed spec.",
