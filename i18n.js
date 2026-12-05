@@ -150,11 +150,11 @@ const I18N = {
 
     // ── Featured Build ──
     'spotlight.eyebrow': { en: 'Featured Build', id: 'Karya Unggulan' },
-    'spotlight.jbtb.title': { en: 'SIM Casting — PT. JBTB Casting Creative Group', id: 'SIM Casting — PT. JBTB Casting Creative Group' },
-    'spotlight.jbtb.sub': { en: 'Project Lead & Lead Developer · Final Year Project (team of 3)', id: 'Project Lead & Lead Developer · Tugas Akhir (tim 3 orang)' },
+    'spotlight.jbtb.title': { en: 'SiCasti — Extras Casting Platform', id: 'SiCasti — Extras Casting Platform' },
+    'spotlight.jbtb.sub': { en: 'Project Lead & Lead Developer · Final Year Project (team of 3) · Partner: PT. JBTB Casting Creative Group', id: 'Project Lead & Lead Developer · Tugas Akhir (tim 3 orang) · Mitra: PT. JBTB Casting Creative Group' },
     'spotlight.jbtb.desc': {
-        en: "PT. JBTB Casting Creative Group ran recruitment and payment for its extras through WhatsApp groups, spreadsheets, and Google Drive, so fee deals, staff honor, and project money were easy to dispute or lose track of. I built the Laravel 13 system that replaced it as our final year project: fee negotiation is logged round by round, staff get real payslips, and each project's honor, invoices, and costs are recorded in one place.",
-        id: 'PT. JBTB Casting Creative Group ngurus rekrutmen dan pembayaran extras lewat grup WhatsApp, spreadsheet, dan Google Drive, jadi kesepakatan fee, honor staf, dan uang proyek gampang dibantah atau nggak ketelusuran. Saya bangun sistem Laravel 13 yang gantiin itu sebagai tugas akhir kami: nego fee tercatat tiap ronde, staf dapet slip honor beneran, dan honor, invoice, serta biaya tiap proyek tercatat di satu tempat.'
+        en: "SiCasti is the Laravel 13 platform our team built as a final-year project for partner agency PT. JBTB Casting Creative Group. The agency ran recruitment and payment for its extras through WhatsApp groups, spreadsheets, and Google Drive, so fee deals, staff honor, and project money were easy to dispute or lose track of. SiCasti replaced that workflow: fee negotiation is logged round by round, staff get real payslips, and each project's honor, invoices, and costs are recorded in one place.",
+        id: 'SiCasti adalah platform Laravel 13 yang tim kami bangun sebagai tugas akhir untuk mitra PT. JBTB Casting Creative Group. Agensi ini sebelumnya ngurus rekrutmen dan pembayaran extras lewat grup WhatsApp, spreadsheet, dan Google Drive, jadi kesepakatan fee, honor staf, dan uang proyek gampang dibantah atau nggak ketelusuran. SiCasti gantiin cara kerja itu: nego fee tercatat tiap ronde, staf dapet slip honor beneran, dan honor, invoice, serta biaya tiap proyek tercatat di satu tempat.'
     },
     'extra.nobel.title': { en: 'Nobel Akademi', id: 'Nobel Akademi' },
     'extra.nobel.sub': { en: 'Production LMS · PT Indotech Digital', id: 'LMS Production · PT Indotech Digital' },
@@ -402,6 +402,15 @@ const I18N = {
     },
     'proj.nobel.credential': { en: 'Internal production project · code & data under NDA', id: 'Proyek production internal · kode & data di bawah NDA' },
 
+    'proj.asuh.date': { en: 'Dec 2026 – Present', id: 'Des 2026 – Sekarang' },
+    'proj.asuh.title': { en: 'SIAA Asuh', id: 'SIAA Asuh' },
+    'proj.asuh.issuer': { en: 'Personal Project · Foster Child Program System', id: 'Proyek Pribadi · Sistem Informasi Anak Asuh' },
+    'proj.asuh.media': { en: 'Staging on InfinityFree', id: 'Staging di InfinityFree' },
+    'proj.asuh.desc': {
+        en: "SIAA (Sistem Informasi Anak Asuh) is a Laravel 11 + Filament system for running a foster-child sponsorship program in one admin panel: foster children and mentor data, program coaching records, and financing are tracked in one place instead of scattered files. Live on a public staging environment.",
+        id: 'SIAA (Sistem Informasi Anak Asuh) adalah sistem Laravel 11 + Filament untuk menjalankan program anak asuh dalam satu panel admin: data anak asuh dan mentor, catatan pembinaan, dan pembiayaan terlacak di satu tempat, bukan tersebar di banyak file. Tayang di environment staging publik.'
+    },
+
     'proj.evermos.badge': { en: 'Internship', id: 'Magang' },
     'proj.evermos.title': { en: 'Marketplace REST API', id: 'Marketplace REST API' },
     'proj.evermos.issuer': { en: 'Evermos × Rakamin — Backend Internship', id: 'Evermos × Rakamin — Magang Backend' },
@@ -610,10 +619,10 @@ const I18N = {
     },
 
     // SIM Casting JBTB
-    'cs.jbtb.title': { en: 'SIM Casting — PT. JBTB Casting Creative Group', id: 'SIM Casting — PT. JBTB Casting Creative Group' },
+    'cs.jbtb.title': { en: 'SiCasti — Extras Casting Platform', id: 'SiCasti — Extras Casting Platform' },
     'cs.jbtb.summary': {
-        en: "A Laravel 13 system that replaced a casting agency's manual WhatsApp, Excel, and Drive workflow, so fee agreements, staff honor, and project finances are recorded instead of argued over later. Built as a team final year project, where I lead the build: data model, backend, and full-stack logic end to end.",
-        id: 'Sistem Laravel 13 yang gantiin alur kerja manual WhatsApp, Excel, dan Drive punya agensi casting, biar kesepakatan fee, honor staf, dan keuangan proyek tercatat, bukan dibantah belakangan. Dibangun sebagai tugas akhir tim, di mana saya yang mimpin pembangunannya: data model, backend, dan logic full-stack end-to-end.'
+        en: "SiCasti is a Laravel 13 platform that replaced partner agency PT. JBTB Casting Creative Group's manual WhatsApp, Excel, and Drive workflow, so fee agreements, staff honor, and project finances are recorded instead of argued over later. Built as a team final year project, where I lead the build: data model, backend, and full-stack logic end to end.",
+        id: 'SiCasti adalah platform Laravel 13 yang gantiin alur kerja manual WhatsApp, Excel, dan Drive punya mitra PT. JBTB Casting Creative Group, biar kesepakatan fee, honor staf, dan keuangan proyek tercatat, bukan dibantah belakangan. Dibangun sebagai tugas akhir tim, di mana saya yang mimpin pembangunannya: data model, backend, dan logic full-stack end-to-end.'
     },
     'cs.jbtb.whyBuilt': {
         en: "I wanted my final year project to solve a real problem for a real company, not be a tutorial-scale CRUD app. The agency's own team described how fee deals and pay were tracked across chat threads and spreadsheets, and our team took that on as the project, with me leading the system build while teammates cover the academic documentation.",

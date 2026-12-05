@@ -331,15 +331,19 @@
     {
       "id": "proj-jbtb-casting",
       "featured": true,
-      "title": "SIM Casting — PT. JBTB Casting Creative Group",
+      "title": "SiCasti — Extras Casting Platform",
       "images": [],
       "github": "https://github.com/fakrl/extras",
       "github-label": "GitHub",
+      "link": "https://sicasti.site",
+      "link-label": "Visit SiCasti →",
+      "live": "https://sicasti.site",
+      "embed": "https://sicasti.site",
       "badge": "Final Year Project",
       "badgeTone": "purple",
       "date": "Sep 2026 – Present",
-      "issuer": "Project Lead & Lead Developer · Final Year Project (team of 3)",
-      "desc": "PT. JBTB Casting Creative Group ran recruitment and payment for its extras through WhatsApp groups, spreadsheets, and Google Drive, so fee deals, staff honor, and project money were easy to dispute or lose track of. I built the Laravel 13 system that replaced it as our final year project: fee negotiation is logged round by round, staff get real payslips, and each project's honor, invoices, and costs are recorded in one place.",
+      "issuer": "Project Lead & Lead Developer · Final Year Project (team of 3) · Partner: PT. JBTB Casting Creative Group",
+      "desc": "SiCasti is the Laravel 13 platform our team built as a final-year project for partner agency PT. JBTB Casting Creative Group. The agency ran recruitment and payment for its extras through WhatsApp groups, spreadsheets, and Google Drive, so fee deals, staff honor, and project money were easy to dispute or lose track of. SiCasti replaced that workflow: fee negotiation is logged round by round, staff get real payslips, and each project's honor, invoices, and costs are recorded in one place.",
       "tags": [
         "Laravel 13",
         "PHP 8.3",
@@ -348,7 +352,7 @@
         "WhatsApp Gateway"
       ],
       "caseStudy": {
-        "summary": "A Laravel 13 system that replaced a casting agency's manual WhatsApp, Excel, and Drive workflow, so fee agreements, staff honor, and project finances are recorded instead of argued over later. Built as a team final year project, where I lead the build: data model, backend, and full-stack logic end to end.",
+        "summary": "SiCasti is a Laravel 13 platform that replaced partner agency PT. JBTB Casting Creative Group's manual WhatsApp, Excel, and Drive workflow, so fee agreements, staff honor, and project finances are recorded instead of argued over later. Built as a team final year project, where I lead the build: data model, backend, and full-stack logic end to end.",
         "whyBuilt": "I wanted my final year project to solve a real problem for a real company, not be a tutorial-scale CRUD app. The agency's own team described how fee deals and pay were tracked across chat threads and spreadsheets, and our team took that on as the project, with me leading the system build while teammates cover the academic documentation.",
         "goal": "Replace the agency's manual recruitment-and-payment process with one system that solves three concrete problems: fee agreements between Admin and Extras that can't be disputed after the fact, staff honor that comes with a clear payslip per project instead of a guess, and project money (honor, invoices, other costs) recorded in one place instead of scattered spreadsheets.",
         "overview": {
@@ -371,6 +375,29 @@
         "screens": [],
         "techNote": "Mass assignment is attribute-based (PHP 8 #[Fillable]) rather than the classic $fillable property, paired with Model::preventSilentlyDiscardingAttributes() in non-production, so a forgotten column on a new field throws immediately in dev instead of silently dropping data in production. NIK lookups use a separate HMAC-hashed column (keyed independently from APP_KEY) specifically so duplicate-detection queries never need to decrypt the encrypted NIK column itself."
       }
+    },
+    {
+      "id": "proj-asuh",
+      "featured": false,
+      "title": "SIAA Asuh",
+      "images": [],
+      "github": "https://github.com/fakrl/asuh",
+      "github-label": "GitHub",
+      "link": "https://asuhan.freedev.app",
+      "link-label": "Visit staging →",
+      "live": "https://asuhan.freedev.app",
+      "badge": "Laravel 11",
+      "badgeTone": "purple",
+      "date": "Dec 2026 – Present",
+      "issuer": "Personal Project · Foster Child Program System",
+      "desc": "SIAA (Sistem Informasi Anak Asuh) is a Laravel 11 + Filament system for running a foster-child sponsorship program in one admin panel: foster children and mentor data, program coaching records, and financing are tracked in one place instead of scattered files. Live on a public staging environment.",
+      "tags": [
+        "Laravel 11",
+        "Filament",
+        "PHP 8.3",
+        "MySQL",
+        "Admin Panel"
+      ]
     },
     {
       "id": "proj-nobilive",
