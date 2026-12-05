@@ -158,6 +158,8 @@ const I18N = {
     },
     'extra.nobel.title': { en: 'Nobel Akademi', id: 'Nobel Akademi' },
     'extra.nobel.sub': { en: 'Production LMS · PT Indotech Digital', id: 'LMS Production · PT Indotech Digital' },
+    'extra.asuh.title': { en: 'SIAA Asuh', id: 'SIAA Asuh' },
+    'extra.asuh.sub': { en: 'Personal Project · Foster Child Program System', id: 'Proyek Personal · Sistem Informasi Anak Asuh' },
     'extra.visitSite': { en: 'Visit Site', id: 'Kunjungi Situs' },
 
     // ── Featured Works ──
@@ -182,6 +184,10 @@ const I18N = {
     'work.nobel.desc': {
         en: 'End-to-end Bootcamp module on a live LMS: data model, backend, admin CMS, and public pages, implemented from provided designs.',
         id: 'Modul Bootcamp end-to-end di LMS yang sudah live: data model, backend, admin CMS, dan halaman publik, diimplementasikan dari desain yang udah disediakan.'
+    },
+    'work.asuh.desc': {
+        en: 'Laravel 11 + Filament admin system for a foster-child sponsorship program: children and mentor data, coaching records, and financing tracked in one panel instead of scattered files.',
+        id: 'Sistem admin Laravel 11 + Filament untuk program anak asuh: data anak dan mentor, catatan pembinaan, dan pembiayaan terpantau dalam satu panel, nggak lagi tercecer di banyak file.'
     },
     'work.nobiplay.title': { en: 'NobiPlay — Live Streaming Module', id: 'NobiPlay — Modul Live Streaming' },
     'work.nobiplay.sub': { en: 'PT Indotech Digital Group · Live Streaming Feature', id: 'PT Indotech Digital Group · Fitur Live Streaming' },
