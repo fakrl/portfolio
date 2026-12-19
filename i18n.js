@@ -37,11 +37,11 @@ const I18N = {
     'exp.techLabel': { en: 'Technologies Used', id: 'Teknologi yang Digunakan' },
     'exp.focusLabel': { en: 'Focus', id: 'Fokus' },
 
-    'exp.apik.role': { en: 'Data Analyst (OJT)', id: 'Data Analyst (OJT)' },
+    'exp.apik.role': { en: 'Data Analyst · APIKpreneur Scholarship Recipient', id: 'Data Analyst · Penerima Beasiswa APIKpreneur' },
     'exp.apik.meta': { en: 'Aug 2026 – Present', id: 'Agu 2026 – Sekarang' },
     'exp.apik.bullet1': {
-        en: 'Scholarship-funded on-the-job training program, rotating every ~3 months across Bakti Pemuda Foundation\'s affiliated partner organizations; currently placed with <strong>Gatra Data</strong>, a data-analytics partner.',
-        id: 'Program OJT beasiswa, rotasi tiap ~3 bulan ke organisasi mitra yang terafiliasi Bakti Pemuda Foundation; saat ini ditempatkan di <strong>Gatra Data</strong>, mitra data analytics.'
+        en: 'Scholarship program, rotating every ~3 months across Bakti Pemuda Foundation\'s affiliated partner organizations; currently placed with <strong>Gatra Data</strong>, a data-analytics partner.',
+        id: 'Program beasiswa, rotasi tiap ~3 bulan ke organisasi mitra yang terafiliasi Bakti Pemuda Foundation; saat ini ditempatkan di <strong>Gatra Data</strong>, mitra data analytics.'
     },
     'exp.apik.bullet2': {
         en: 'Built an automated donor segmentation engine and self-service dashboard in Google Apps Script for a 16,000+ row dataset, fully automated with zero manual reruns.',
@@ -56,8 +56,8 @@ const I18N = {
         id: 'Mengotomasi seluruh pipeline-nya dengan daily time-driven trigger, gantiin rerun manual, termasuk debug error konteks eksekusi getUi() di tengah jalan.'
     },
     'exp.apik.hub.summary': {
-        en: 'APIKpreneur (Bakti Pemuda Foundation) is a scholarship-funded on-the-job training program. It rotates recipients across affiliated partner organizations roughly every 3 months rather than placing them permanently at one company. The card below is my current placement.',
-        id: 'APIKpreneur (Bakti Pemuda Foundation) adalah program OJT berbasis beasiswa. Penerimanya dirotasi ke organisasi mitra terafiliasi kira-kira tiap 3 bulan, bukan ditempatkan permanen di satu perusahaan. Card di bawah ini penempatan saya saat ini.'
+        en: 'APIKpreneur (Bakti Pemuda Foundation) is a scholarship program. It rotates recipients across affiliated partner organizations roughly every 3 months rather than placing them permanently at one company. The card below is my current placement.',
+        id: 'APIKpreneur (Bakti Pemuda Foundation) adalah program beasiswa. Penerimanya dirotasi ke organisasi mitra terafiliasi kira-kira tiap 3 bulan, bukan ditempatkan permanen di satu perusahaan. Card di bawah ini penempatan saya saat ini.'
     },
 
     // Experience hub pages (/experience/<slug>/) — shared strings
@@ -65,7 +65,7 @@ const I18N = {
     'exp.hub.eyebrow': { en: 'Experience', id: 'Pengalaman' },
     'exp.hub.employmentType': { en: 'Employment Type', id: 'Jenis Kerja' },
     'exp.hub.internship': { en: 'Internship', id: 'Magang' },
-    'exp.hub.scholarshipOjt': { en: 'Scholarship OJT', id: 'OJT Beasiswa' },
+    'exp.hub.scholarshipOjt': { en: 'Scholarship recipient', id: 'Penerima beasiswa' },
     'exp.hub.currentPlacement': { en: 'Current Placement', id: 'Penempatan Saat Ini' },
     'exp.hub.productsLabel': { en: 'Products', id: 'Produk' },
     'exp.hub.productionLms': { en: 'Production LMS', id: 'LMS Production' },
@@ -592,16 +592,16 @@ const I18N = {
         id: 'Otomasi segmentasi donatur dan dashboard pelaporan self-service dengan Google Apps Script untuk dataset donasi 16.000+ baris. Data klien dan donatur bersifat rahasia, jadi halaman ini menjelaskan sistemnya, bukan data mentahnya.'
     },
     'cs.gatra.whyBuilt': {
-        en: 'Placed with Gatra Data, a data-analytics partner, as part of the APIKpreneur on-the-job-training program. The client needed donor activity turned into segments a non-technical team could act on, without paying for a BI tool.',
-        id: 'Ditempatkan di Gatra Data, mitra data analytics, sebagai bagian program OJT APIKpreneur. Klien butuh aktivitas donatur diubah jadi segmen yang bisa langsung ditindaklanjuti tim non-teknis, tanpa perlu bayar tool BI.'
+        en: 'Placed with Gatra Data, a data-analytics partner, as part of the APIKpreneur scholarship program. The client needed donor activity turned into segments a non-technical team could act on, without paying for a BI tool.',
+        id: 'Ditempatkan di Gatra Data, mitra data analytics, sebagai bagian program beasiswa APIKpreneur. Klien butuh aktivitas donatur diubah jadi segmen yang bisa langsung ditindaklanjuti tim non-teknis, tanpa perlu bayar tool BI.'
     },
     'cs.gatra.goal': {
         en: 'Turn a 16,000+ row raw transaction sheet into an always-up-to-date donor segmentation and a dashboard non-technical teammates and the mentor could read without touching the underlying data.',
         id: 'Mengubah sheet transaksi mentah 16.000+ baris jadi segmentasi donatur yang selalu ter-update dan dashboard yang bisa dibaca tim non-teknis serta mentor tanpa perlu menyentuh data mentahnya.'
     },
-    'cs.gatra.role': { en: 'Data Analyst (OJT)', id: 'Data Analyst (OJT)' },
+    'cs.gatra.role': { en: 'Data Analyst · APIKpreneur Scholarship Recipient', id: 'Data Analyst · Penerima Beasiswa APIKpreneur' },
     'cs.gatra.period': { en: 'Aug 2026 – Present', id: 'Agu 2026 – Sekarang' },
-    'cs.gatra.type': { en: 'Client engagement (scholarship OJT placement)', id: 'Kerjaan klien (penempatan OJT beasiswa)' },
+    'cs.gatra.type': { en: 'Client engagement (scholarship placement)', id: 'Kerjaan klien (penempatan beasiswa)' },
     'cs.gatra.arch': { en: 'Google Apps Script, Google Sheets', id: 'Google Apps Script, Google Sheets' },
     'cs.gatra.step0': {
         en: 'Hierarchical RFM-style segmentation (Potential/Loyal/Active/New/Passive) plus a sub-level engagement-health status, recalculated in one batched read/write pass instead of per-row calls',

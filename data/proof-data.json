@@ -888,7 +888,7 @@
       "badge": "Google Apps Script",
       "badgeTone": "blue",
       "date": "Aug 2026 – Present",
-      "issuer": "Gatra Data — Data Analyst (OJT via APIKpreneur)",
+      "issuer": "Gatra Data — Data Analyst (APIKpreneur scholarship placement)",
       "desc": "Automated donor segmentation and a self-service reporting dashboard in Google Apps Script for a 16,000+ row donation dataset. Client and donor data are confidential, so this page describes the system, not the underlying data.",
       "tags": [
         "Google Apps Script",
@@ -897,12 +897,12 @@
         "Dashboard Reporting"
       ],
       "caseStudy": {
-        "whyBuilt": "Placed with Gatra Data, a data-analytics partner, as part of the APIKpreneur on-the-job-training program. The client needed donor activity turned into a segment a non-technical team could act on, without paying for a BI tool.",
+        "whyBuilt": "Placed with Gatra Data, a data-analytics partner, as part of the APIKpreneur scholarship program. The client needed donor activity turned into a segment a non-technical team could act on, without paying for a BI tool.",
         "goal": "Turn a 16,000+ row raw transaction sheet into an always-up-to-date donor segmentation and a dashboard non-technical teammates and the mentor could read without touching the underlying data.",
         "overview": {
-          "role": "Data Analyst (OJT)",
+          "role": "Data Analyst · APIKpreneur Scholarship Recipient",
           "period": "Aug 2026 – Present",
-          "type": "Client engagement (scholarship OJT placement)",
+          "type": "Client engagement (scholarship placement)",
           "architecture": "Google Apps Script, Google Sheets"
         },
         "whatItDoes": [
