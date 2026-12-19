@@ -78,7 +78,7 @@ const I18N = {
     },
 
     'exp.indotech.role': { en: 'Full Stack Engineer', id: 'Full Stack Engineer' },
-    'exp.indotech.meta': { en: 'Jun 2026 – Present · Jakarta (Hybrid)', id: 'Jun 2026 – Sekarang · Jakarta (Hybrid)' },
+    'exp.indotech.meta': { en: 'Jun 2026 – Nov 2026 · Jakarta (Hybrid)', id: 'Jun 2026 – Nov 2026 · Jakarta (Hybrid)' },
     'exp.indotech.bullet1': {
         en: 'Contributing features to a live LMS in Laravel 11, <strong>merged to production</strong> through a dev → staging → main review flow.',
         id: 'Berkontribusi fitur ke LMS yang sudah live dengan Laravel 11, <strong>sudah merge ke production</strong> lewat alur review dev → staging → main.'
@@ -399,7 +399,7 @@ const I18N = {
         id: "Blog saya sendiri, dibangun di atas generator situs statis yang saya tulis: post Markdown dengan front matter, SEO per post, tema terang dan gelap, penghitung pengunjung, dan komentar berbasis GitHub, di-deploy ke GitHub Pages di subdomain custom."
     },
 
-    'proj.nobel.date': { en: 'Jun 2026 – Present', id: 'Jun 2026 – Sekarang' },
+    'proj.nobel.date': { en: 'Jun 2026 – Nov 2026', id: 'Jun 2026 – Nov 2026' },
     'proj.nobel.title': { en: 'Nobel Akademi', id: 'Nobel Akademi' },
     'proj.nobel.screenshotSoon': { en: 'Screenshot coming soon', id: 'Screenshot menyusul' },
     'proj.nobel.desc': {
@@ -520,7 +520,7 @@ const I18N = {
         id: 'Membangun modul Bootcamp untuk LMS Nobel Akademi secara end-to-end: data layer yang ternormalisasi, admin CMS untuk mengelola konten bootcamp, serta halaman listing/detail publik. Saya mengimplementasikan UI dari desain yang sudah disiapkan tim, sementara data model dan logic full-stack-nya saya yang pegang sendiri.'
     },
     'cs.nobel.role': { en: 'Full Stack Engineer (feature team)', id: 'Full Stack Engineer (tim feature)' },
-    'cs.nobel.period': { en: 'Jun 2026 – Present', id: 'Jun 2026 – Sekarang' },
+    'cs.nobel.period': { en: 'Jun 2026 – Nov 2026', id: 'Jun 2026 – Nov 2026' },
     'cs.nobel.type': { en: 'Production feature work (internship)', id: 'Kerjaan feature production (magang)' },
     'cs.nobel.arch': { en: 'Laravel 11, MVC, eager-loaded Eloquent relations', id: 'Laravel 11, MVC, Eloquent relations eager-loaded' },
     'cs.nobel.step0': {

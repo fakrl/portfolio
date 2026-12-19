@@ -5,7 +5,7 @@
 (function () {
     const FORM_URL = 'https://formspree.io/f/xwvjerjj';
     const KEY = 'waUnlocked';
-    const num = () => ['62', '813', '1532', '4195'].join('');
+    const num = () => ['62', '817', '7079', '9926'].join('');
     const isId = () => (localStorage.getItem('lang') || 'en') === 'id';
     const T = {
         en: { title: 'Chat on WhatsApp', desc: 'Leave a quick note first so I know who is reaching out. It goes to my inbox only, it is not shown on the site.',

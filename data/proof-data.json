@@ -448,7 +448,7 @@
       "link-label": "Visit site →",
       "badge": "Laravel 11",
       "badgeTone": "purple",
-      "date": "Jun 2026 – Present",
+      "date": "Jun 2026 – Nov 2026",
       "issuer": "PT Indotech Digital Group — Full Stack Engineer",
       "desc": "End-to-end bootcamp LMS module in Laravel 11, covering the data model (6 related tables), backend, admin CMS, and public pages. Eager-loaded Eloquent relations (no N+1), slug routing, YouTube embeds, and a ratings system.",
       "tags": [
@@ -463,7 +463,7 @@
         "goal": "Build the Bootcamp module for Nobel Akademi's LMS end to end: a normalized data layer, an admin CMS for managing bootcamp content, and public listing/detail pages. I implemented the UI from designs the team already had, while owning the data model and full-stack logic myself.",
         "overview": {
           "role": "Full Stack Engineer (feature team)",
-          "period": "Jun 2026 – Present",
+          "period": "Jun 2026 – Nov 2026",
           "type": "Production feature work (internship)",
           "architecture": "Laravel 11, MVC, eager-loaded Eloquent relations"
         },
