@@ -1,0 +1,53 @@
+{
+  "name": "Fakhrul Mukhlisin — Full Stack Developer",
+  "short_name": "Fakhrul",
+  "description": "Portfolio of Fakhrul Mukhlisin — Full Stack Developer building web apps with Laravel and Vue.js.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d0d0d",
+  "theme_color": "#0d0d0d",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/image/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/image/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/image/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Projects",
+      "short_name": "Projects",
+      "url": "/projects/",
+      "icons": [{ "src": "/image/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Awards",
+      "short_name": "Awards",
+      "url": "/awards/",
+      "icons": [{ "src": "/image/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Certifications",
+      "short_name": "Certs",
+      "url": "/certifications/",
+      "icons": [{ "src": "/image/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

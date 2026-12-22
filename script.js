@@ -14,6 +14,11 @@ function setTheme(theme) {
     document.body.classList.remove('light', 'dark');
     document.body.classList.add(theme);
     updateThemeButton(theme);
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
+        if (!m.hasAttribute('media')) {
+            m.setAttribute('content', theme === 'dark' ? '#080808' : '#f8f8f6');
+        }
+    });
 }
 
 function updateThemeButton(theme) {
@@ -629,5 +634,14 @@ function initCursorCrew() {
                 finalize(n);
             }
         }
+    });
+}
+
+// ==========================================
+// PWA SERVICE WORKER
+// ==========================================
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
     });
 }
