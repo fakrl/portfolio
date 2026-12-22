@@ -80,7 +80,7 @@ const I18N = {
     'exp.indotech.role': { en: 'Full Stack Engineer', id: 'Full Stack Engineer' },
     'exp.indotech.meta': { en: 'Jun 2026 – Nov 2026 · Jakarta (Hybrid)', id: 'Jun 2026 – Nov 2026 · Jakarta (Hybrid)' },
     'exp.indotech.bullet1': {
-        en: 'Contributing features to a live LMS in Laravel 11, <strong>merged to production</strong> through a dev → staging → main review flow.',
+        en: 'Contributed features to a live LMS in Laravel 11, <strong>merged to production</strong> through a dev → staging → main review flow.',
         id: 'Berkontribusi fitur ke LMS yang sudah live dengan Laravel 11, <strong>sudah merge ke production</strong> lewat alur review dev → staging → main.'
     },
     'exp.indotech.bullet2': {
@@ -380,7 +380,7 @@ const I18N = {
     'cert.ensa.tag': { en: 'Networking', id: 'Jaringan' },
 
     // ── Project cards ──
-    'proj.nobilive.date': { en: 'Jul 2026 – Present', id: 'Jul 2026 – Sekarang' },
+    'proj.nobilive.date': { en: 'Jul 2026 – Nov 2026', id: 'Jul 2026 – Nov 2026' },
     'proj.nobilive.title': { en: 'NobiPlay — Live Streaming Module', id: 'NobiPlay — Modul Live Streaming' },
     'proj.nobilive.desc': {
         en: "Feature work on the live-streaming module of NobiPlay, Indonesia's streaming platform: role-based studio CMS, stream scheduling, and automated stream-channel setup. The preview shows NobiPlay's public site; my work is limited to the live-streaming module behind it, which is not visible on the homepage. Shown with my mentor's permission.",
@@ -397,6 +397,14 @@ const I18N = {
     'proj.notes.desc': {
         en: "My own blog, built on a static site generator I wrote: Markdown posts with front matter, per-post SEO, light and dark themes, a visitor counter, and GitHub-based comments, deployed to GitHub Pages on a custom subdomain.",
         id: "Blog saya sendiri, dibangun di atas generator situs statis yang saya tulis: post Markdown dengan front matter, SEO per post, tema terang dan gelap, penghitung pengunjung, dan komentar berbasis GitHub, di-deploy ke GitHub Pages di subdomain custom."
+    },
+
+    'proj.redaily.date': { en: "Oct 2026", id: "Okt 2026" },
+    'proj.redaily.title': { en: "Re:Daily Coffee Website", id: "Website Re:Daily Coffee" },
+    'proj.redaily.issuer': { en: "Solo build for a friend's café · Pamulang", id: "Dibangun sendiri untuk kafe teman · Pamulang" },
+    'proj.redaily.desc': {
+        en: "Website for Re:Daily Coffee, a café near Universitas Pamulang that a friend owns. Home, a full menu with prices, a location page with map, and visitor reviews, built with a zero-dependency Node generator and hosted on GitHub Pages under the café's own domain.",
+        id: "Website untuk Re:Daily Coffee, kafe dekat Universitas Pamulang milik teman saya. Beranda, menu lengkap dengan harga, halaman lokasi dengan peta, dan ulasan pengunjung, dibangun dengan generator Node tanpa dependency dan di-host di GitHub Pages dengan domain kafe sendiri."
     },
 
     'proj.nobel.date': { en: 'Jun 2026 – Nov 2026', id: 'Jun 2026 – Nov 2026' },
@@ -563,7 +571,7 @@ const I18N = {
         id: 'Berkontribusi ke modul live-streaming: CMS sisi studio buat host dan admin mengelola siaran dan jadwal.'
     },
     'cs.nobilive.role': { en: 'Full Stack Engineer (feature team)', id: 'Full Stack Engineer (tim feature)' },
-    'cs.nobilive.period': { en: 'Jul 2026 – Present', id: 'Jul 2026 – Sekarang' },
+    'cs.nobilive.period': { en: 'Jul 2026 – Nov 2026', id: 'Jul 2026 – Nov 2026' },
     'cs.nobilive.type': { en: 'Production feature work (internship)', id: 'Kerjaan feature production (magang)' },
     'cs.nobilive.arch': { en: 'Laravel 13, role-based access control', id: 'Laravel 13, role-based access control' },
     'cs.nobilive.step0': { en: 'Role-based Studio CMS for hosts and admins', id: 'Studio CMS berbasis role buat host dan admin' },
@@ -624,7 +632,7 @@ const I18N = {
         id: 'Nama donatur, kontak, dan spreadsheet mentahnya bersifat rahasia. Screenshot di halaman ini (kalau sudah ditambahkan) akan menampilkan logic segmentasi dan struktur dashboard dengan semua data identitas donatur disensor.'
     },
 
-    // SIM Casting JBTB
+    // SiCasti (PT. JBTB Casting Creative Group)
     'cs.jbtb.title': { en: 'SiCasti — Extras Casting Platform', id: 'SiCasti — Extras Casting Platform' },
     'cs.jbtb.summary': {
         en: "SiCasti is a Laravel 13 platform that replaced partner agency PT. JBTB Casting Creative Group's manual WhatsApp, Excel, and Drive workflow, so fee agreements, staff honor, and project finances are recorded instead of argued over later. Built as a team final year project, where I lead the build: data model, backend, and full-stack logic end to end.",

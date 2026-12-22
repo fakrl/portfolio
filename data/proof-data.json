@@ -405,7 +405,7 @@
       "images": [],
       "badge": "Laravel 13",
       "badgeTone": "purple",
-      "date": "Jul 2026 – Present",
+      "date": "Jul 2026 – Nov 2026",
       "issuer": "PT Indotech Digital Group — Full Stack Engineer",
       "desc": "Feature work on the live-streaming module of NobiPlay, Indonesia's streaming platform: role-based studio CMS, stream scheduling, and automated stream-channel setup. The preview shows NobiPlay's public site; my work is limited to the live-streaming module behind it, which is not visible on the homepage. Shown with my mentor's permission.",
       "tags": [
@@ -419,7 +419,7 @@
         "goal": "Contribute to the live-streaming module: a studio-side CMS for hosts and admins to manage streams and schedules, and the automation that prepares a stream channel.",
         "overview": {
           "role": "Full Stack Engineer (feature team)",
-          "period": "Jul 2026 – Present",
+          "period": "Jul 2026 – Nov 2026",
           "type": "Production feature work (internship)",
           "architecture": "Laravel 13, role-based access control"
         },

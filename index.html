@@ -1942,7 +1942,7 @@
         <div class="exp-list">
 
             <!-- Indotech -->
-            <a href="/experience/indotech/" class="exp-row exp-row--current glass-card">
+            <a href="/experience/indotech/" class="exp-row glass-card">
                 <span class="exp-row-date" data-i18n="exp.indotech.meta">Jun 2026 – Nov 2026 · Jakarta (Hybrid)</span>
                 <div class="exp-row-body">
                     <div class="exp-card-head">
@@ -1950,10 +1950,10 @@
                             <p class="exp-card-role" data-i18n="exp.indotech.role">Full Stack Engineer</p>
                             <p class="exp-card-company">PT Indotech Digital Group</p>
                         </div>
-                        <span class="exp-card-badge exp-card-badge--current">Live LMS</span>
+                        <span class="exp-card-badge">Live LMS</span>
                     </div>
                     <ul class="exp-card-bullets">
-                        <li data-i18n-html="exp.indotech.bullet1">Contributing features to a live LMS in Laravel 11, <strong>merged to production</strong> through a dev → staging → main review flow.</li>
+                        <li data-i18n-html="exp.indotech.bullet1">Contributed features to a live LMS in Laravel 11, <strong>merged to production</strong> through a dev → staging → main review flow.</li>
                         <li data-i18n-html="exp.indotech.bullet2">Two product lines shipped: Nobel Akademi's Bootcamp module end-to-end, and a feature slice of NobiPlay's live-streaming platform.</li>
                     </ul>
                     <div class="exp-card-tech">
@@ -3090,7 +3090,6 @@
 
     authReady.then(() => onAuthStateChanged(auth, (user) => {
         currentUser = user;
-        if (user) console.log("Owner UID:", user.uid, "— paste this into OWNER_UID to enable replying.");
         updateAuthBar();
         render();
     }));
