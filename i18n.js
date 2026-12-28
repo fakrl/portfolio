@@ -225,8 +225,8 @@ const I18N = {
     'education.title': { en: 'Education & Certification', id: 'Pendidikan & Sertifikasi' },
     'education.degree': { en: 'Bachelor of Information Systems', id: 'Sarjana Sistem Informasi' },
     'education.school': {
-        en: 'Universitas Pamulang · Tangerang Selatan · 120 credits completed',
-        id: 'Universitas Pamulang · Tangerang Selatan · 120 SKS selesai'
+        en: 'Universitas Pamulang · Tangerang Selatan · 136 credits completed',
+        id: 'Universitas Pamulang · Tangerang Selatan · 136 SKS selesai'
     },
     'education.lang': {
         en: 'Indonesian (Native · UKBI Madya) · English (Conversational)',
