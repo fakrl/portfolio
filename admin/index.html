@@ -444,7 +444,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, get, update, push, remove, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const OWNER_UID = "624rNLzK3JSG61VOCF9ddWEEUm33";
@@ -467,7 +467,20 @@ const provider = new GoogleAuthProvider();
 const $ = id => document.getElementById(id);
 
 // ── Auth ──────────────────────────────────
-$("signin-btn").addEventListener("click", () => signInWithPopup(auth, provider).catch(e => alert(e.message)));
+$("signin-btn").addEventListener("click", () => {
+    signInWithPopup(auth, provider).catch(e => {
+        console.error(e);
+        // Popup blocked/closed or third-party storage denied (Brave Shields,
+        // authDomain on another origin): fall back to full-page redirect.
+        if (["auth/popup-blocked", "auth/popup-closed-by-user",
+             "auth/cancelled-popup-request", "auth/web-storage-unsupported"].includes(e.code)) {
+            signInWithRedirect(auth, provider).catch(e2 => alert("Sign-in failed (" + (e2.code || e2.message) + ")"));
+        } else {
+            alert("Sign-in failed (" + (e.code || e.message) + "). If auth/unauthorized-domain, add fakrul.dev in Firebase Console \u2192 Authentication \u2192 Settings \u2192 Authorized domains.");
+        }
+    });
+});
+getRedirectResult(auth).catch(e => { console.error(e); alert("Sign-in failed (" + (e.code || e.message) + ")"); });
 $("signout-btn").addEventListener("click", () => signOut(auth));
 $("denied-signout").addEventListener("click", () => signOut(auth));
 
