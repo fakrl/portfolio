@@ -1929,7 +1929,7 @@
                 <h1 class="hero-name">Fakhrul<br>Mukhlisin</h1>
                 <p class="hero-role" data-i18n="hero.roleLine">Full Stack · Laravel · Vue.js</p>
                 <p class="hero-bio" data-i18n-html="hero.bio">
-                    Full Stack Developer (<span class="bio-chip"><i class="devicon-laravel-plain colored"></i>Laravel</span>, <span class="bio-chip"><i class="devicon-vuejs-plain colored"></i>Vue.js</span>) who turns manual workflows into systems people actually use: production features at PT Indotech Digital, a Laravel system replacing a casting agency's WhatsApp-and-spreadsheet process, and data automation in Google Apps Script. Information Systems student at UNPAM, GPA 3.70. <strong>Available now for full-time roles.</strong>
+                    Full Stack Developer (<span class="bio-chip"><i class="devicon-laravel-plain colored"></i>Laravel</span>, <span class="bio-chip"><i class="devicon-vuejs-plain colored"></i>Vue.js</span>) who turns manual workflows into systems people actually use: production features at PT Indotech Digital, a Laravel system replacing a casting agency's WhatsApp-and-spreadsheet process, and data automation in Google Apps Script. Information Systems student at UNPAM, GPA 3.72. <strong>Available now for full-time roles.</strong>
                 </p>
                 <div class="hero-cta-group">
                     <a href="#contact" class="btn btn-primary" data-i18n="hero.getInTouch">Get In Touch</a>
@@ -2461,7 +2461,7 @@
                         <h3 class="edu-timeline-title" data-i18n="education.degree">Bachelor of Information Systems</h3>
                         <p class="edu-timeline-sub" data-i18n="education.school">Universitas Pamulang · Tangerang Selatan · 120 credits completed</p>
                         <div class="edu-timeline-extra">
-                            <span class="edu-gpa">GPA 3.70 / 4.00</span>
+                            <span class="edu-gpa">GPA 3.72 / 4.00</span>
                             <span class="edu-timeline-lang" data-i18n="education.lang">Indonesian (Native · UKBI Madya) · English (Conversational)</span>
                         </div>
                     </div>
@@ -2855,7 +2855,7 @@
     // feedback-early.js) without waiting for it. dbReady / authReady resolve once each part is loaded.
     const FB_BASE = "https://www.gstatic.com/firebasejs/10.12.2/";
     let initializeApp, getDatabase, ref, push, onValue, serverTimestamp,
-        getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged;
+        getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged;
     let app, db, auth, provider, commentsRef;
 
     const firebaseConfig = {
@@ -2886,7 +2886,7 @@
     const authReady = (async () => {
         await dbReady;
         const au = await import(FB_BASE + "firebase-auth.js");
-        ({ getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } = au);
+        ({ getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } = au);
         auth = getAuth(app);
         provider = new GoogleAuthProvider();
     })();
@@ -3071,13 +3071,32 @@
     });
 
     // ── Owner auth (Google sign-in) ──
-    async function doLogin() {
-        await authReady;
+    function doLogin() {
+        // Call signInWithPopup synchronously in the click handler: awaiting first
+        // loses the user-gesture chain and Brave/Chrome popup-block it
+        // (auth/popup-blocked). authReady is pre-warmed on page load below.
+        if (!auth) { authReady.then(doLogin); return; }
         signInWithPopup(auth, provider).catch(err => {
             console.error(err);
-            UIDialog.alert("Sign-in failed. Enable the Google provider in Firebase Console → Authentication.");
+            // Popup blocked/closed or third-party storage denied (Brave Shields,
+            // authDomain on another origin): fall back to full-page redirect,
+            // which onAuthStateChanged picks up on return.
+            if (["auth/popup-blocked", "auth/popup-closed-by-user",
+                 "auth/cancelled-popup-request", "auth/web-storage-unsupported"].includes(err.code)) {
+                signInWithRedirect(auth, provider).catch(e2 => {
+                    console.error(e2);
+                    UIDialog.alert("Sign-in failed (" + (e2.code || e2.message) + ").");
+                });
+            } else {
+                UIDialog.alert("Sign-in failed (" + (err.code || err.message) + "). If auth/unauthorized-domain, add fakrul.dev in Firebase Console → Authentication → Settings → Authorized domains.");
+            }
         });
     }
+    // Surface redirect sign-in errors (popup fallback above) instead of failing silently.
+    authReady.then(() => getRedirectResult(auth).catch(err => {
+        console.error(err);
+        UIDialog.alert("Sign-in failed (" + (err.code || err.message) + ").");
+    }));
     function updateAuthBar() {
         const bar = document.getElementById("ownerAuthBar");
         if (!bar) return;
